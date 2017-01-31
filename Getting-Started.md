@@ -1,12 +1,9 @@
 The best way to start is to create your first scope and export your first bit component.
 It’s easy, give it a try.
 
----
-
 ## Installation
 
 Head over to the [installation](install.md) section
----
 
 ## Typical Bit Workflows
 
