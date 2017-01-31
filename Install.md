@@ -9,8 +9,8 @@ Homebrew - Bit can be installed via Homebrew package manager:
 On Debian or Ubuntu Linux, you can install Bit via our Debian package repository. Configure it using this command
 
 ```
-curl http://104.154.76.155:8081/artifactory/api/gpg/key/public | sudo apt-key add -
-sudo sh -c "echo 'deb http://104.154.76.155:8081/artifactory/bit-deb all main' >> /etc/apt/sources.list"
+curl https://bitsrc.jfrog.io/bitsrc/api/gpg/key/public | sudo apt-key add -
+sudo sh -c "echo 'deb http://bitsrc.jfrog.io/bitsrc/bit-deb all main' >> /etc/apt/sources.list"
 ```
 
 Then simply install using
