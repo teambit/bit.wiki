@@ -6,9 +6,9 @@ build-cmd - Uses the compiler defined in the bit.json in order to return the com
 
 ### Synopsis
 
-    ```
-    Bit build [component name] [-inline | -i]
-    ```
+```
+Bit build [component name] [-inline | -i]
+```
 
 ### Description
 
@@ -17,17 +17,17 @@ For example - if a component is written in Babel, it will download Babel, and us
 
 ### Options
 
-    `-i, --inline # Create a compiled file on an inline component (dist/dist.js).`
+`-i, --inline # Create a compiled file on an inline component (dist/dist.js).`
 
 ### Examples
 
 Build a specific component.
 
-    `Bit build [component name]`
+`Bit build [component name]`
 
 Build a component in the [inline_components](artifacts.md) folder.
 
-    `Bit build [component name] -i`
+`Bit build [component name] -i`
 
 ---
 
@@ -39,7 +39,7 @@ commit-cmd - Commit a bit to the local scope and adds a log message.
 
 ### Synopsis
 
-    `bit commit [component name] "[message]"`
+`bit commit [component name] "[message]"`
 
 ### Description
 
@@ -55,7 +55,7 @@ config-cmd - Global configuration management.
 
 ### Synopsis
 
-    `bit config ...`
+`bit config ...`
 
 ### Examples
 
@@ -69,7 +69,7 @@ Bit-create - Creates a new component in the current scope.
 
 ### Synopsis
 
-    `bit create [component name] [--specs | -s] [--json | -j]`
+`bit create [component name] [--specs | -s] [--json | -j]`
 
 ### Description
 
@@ -77,31 +77,31 @@ This commands creates a new component in the current scope's development environ
 
 ### Options
 
-    ```
-    -s, --specs
+```
+-s, --specs
     # Create a file to contain the specifications for the component.
 
-    -j, --json
-    # Create a file to configure additional metadata on the component. See [bit.json](artifacts.md) for additional information.
-    ```
+-j, --json
+    # Create a file to configure additional metadata on the component. See bit.json for additional information.
+```
 
 ### Examples
 
 Create a component
     
-    `bit create [component name]`
+`bit create [component name]`
 
 Create a component with a specs file
     
-    `bit create [component name] -s`
+`bit create [component name] -s`
 
 Create a component with a bit.json file
     
-    `bit create [component name] -j`
+`bit create [component name] -j`
 
 Create a component with specs and bit.json files
     
-    `bit create [component name] -s -j`
+`bit create [component name] -s -j`
 
 ---
 
@@ -113,7 +113,7 @@ export-cmd - Export a component to a remote scope.
 
 ### Synopsis
 
-    `bit export [component name] [remote scope] [--indentity-file | -i]="path to identity file"`
+`bit export [component name] [remote scope] [--indentity-file | -i]="path to identity file"`
 
 ### Description
 
@@ -121,16 +121,16 @@ Pushes a component from the local '.bit' folder to a remote scope, to update a v
 
 ### Options
 
-    ```
-    -i, --indentity-file
-        something?....
-    ```
+```
+-i, --indentity-file
+    something?....
+```
 
 ### Examples
 
 Export a component
     
-    `bit export [component name] [remote scope]`
+`bit export [component name] [remote scope]`
 
 ---
 
@@ -142,7 +142,7 @@ import-cmd - Imports a component to scope.
 
 ### Synopsis
 
-    `bit import [component name] [--save | -s] [--tester | -t] [--compiler | -c]`
+`bit import [component name] [--save | -s] [--tester | -t] [--compiler | -c]`
 
 ### Description
 
@@ -155,30 +155,30 @@ You can also choose to simply download component to the current folder, and not 
 There's no need to set compiler or tester components as dependencies for your scope. Bit imports components that are runnable, so no need to test or build them in order to use them.
 ### Options
 
-    ```
-    -s, --save
-        Imports component to current folder, no need for scope.
+```
+-s, --save
+    Imports component to current folder, no need for scope.
 
-    -t, --tester
-        Imports the component as a 'testing environment', so Bit will be able to use it to run the tests for components.
+-t, --tester
+    Imports the component as a 'testing environment', so Bit will be able to use it to run the tests for components.
 
-    -c, --compiler
-        Imports component as a 'building environment', so Bit will be able to use it to compile the component to a runable code.
-    ```
+-c, --compiler
+    Imports component as a 'building environment', so Bit will be able to use it to compile the component to a runable code.
+```
 
 ### Examples
 
 Import a component, and set it as a dependency for the current scope.
 
-    `bit import <component name>`
+`bit import <component name>`
 
 Import a component, without saving it as a dependency.
 
-    `bit import <component name> -s`
+`bit import <component name> -s`
 
 Import a component as a build environment, and not set it as a dependency for the project.
 
-    `bit import <component name> -c`
+`bit import <component name> -c`
 
 ---
 
@@ -190,7 +190,7 @@ bit-init - Initialate an empty scope.
 
 ### Synopsis
 
-    `bit init [path] [--bare[=<name>] | -b] [--shared[=<groupname>] | -s]`
+`bit init [path] [--bare[=<name>] | -b] [--shared[=<groupname>] | -s]`
 
 ### Description
 
@@ -200,29 +200,29 @@ Running ‘bit init’ in an existing scope is safe. It will not overwrite compo
 
 ### Options
 
-    ```
-	-b, --bare # initialize an empty bit bare scope
+```
+-b, --bare # initialize an empty bit bare scope
 
-	--shared # add group write permissions to a repository properly
-    ```
+--shared # add group write permissions to a repository properly
+```
 
 ### Examples
 
 Creates an empty Bit scope in current working directory.
     
-    `bit init`
+`bit init`
 
 Creates an empty Bit scope in /tmp folder.
     
-    `bit init /tmp`
+`bit init /tmp`
 
 Creates a bare scope named ‘my-scope’.
     
-    `bit init --bare my-scope`
+`bit init --bare my-scope`
 
 Specify that the Bit scope is to be shared by several users in the same group by setting file group permissions properly. This allows users belonging to the same group to export components into that scope.
 
-    `bit init --bare --shared`
+`bit init --bare --shared`
 
 ---
 
@@ -234,7 +234,7 @@ list-cmd - List all components in a scope.
 
 ### Synopsis
 
-    `bit list "[scope name]" | [--inline | -i]`
+`bit list "[scope name]" | [--inline | -i]`
 
 ### Description
 
@@ -244,15 +244,15 @@ Lists all components in a remote scope, local scope or the inline_components fol
 
 List all components in local scope.
 
-    `bit list @this`
+`bit list @this`
 
 List all components in inline_components folder
 
-    `bit list -i`
+`bit list -i`
 
 List all components in a remote scope.
 
-    `bit list bit.env`
+`bit list bit.env`
 
 ---
 
@@ -264,7 +264,7 @@ log-cmd - Show a log of a specific component.
 
 ### Synopsis
 
-    `bit log <component name>`
+`bit log <component name>`
 
 ### Description
 
@@ -274,11 +274,11 @@ Show a log of a spcefic component, including all commit messages. Can run on loc
 
 Show log of a local component
 
-    `bit log @this/<component name>`
+`bit log @this/<component name>`
 
 Show log of a remote component
 
-    `bit log <remote component>`
+`bit log <remote component>`
 
 ---
 
@@ -289,7 +289,7 @@ Bit-modify - Sets a component from local scope for modification.
 
 ### Synopsis
     
-    `bit modify [component name]`
+`bit modify [component name]`
 
 ### Description
 
@@ -301,11 +301,11 @@ When the component is being 'modified', it's in the inline_components folder, wh
 
 Modify a component that is in your local scope.
 
-    `bit modify @this/<component name>`
+`bit modify @this/<component name>`
 
 Mofidy a remote component.
 
-    `bit modify <component name>`
+`bit modify <component name>`
 
 ---
 
@@ -317,7 +317,7 @@ remote-cmd - Manages your list of remote scopes.
 
 ### Synopsis
 
-    `bit remote [add="remote scope"] [rm="remote name"] [--global | -g]
+`bit remote [add="remote scope"] [rm="remote name"] [--global | -g]
 
 ### Description
 
@@ -329,24 +329,24 @@ When working with many remotes, and some dependencies are shared between remote 
 
 ### Options
 
-    ```
-    -g, --global
-        Manage globally configured remotes
-    ```
+```
+-g, --global
+    Manage globally configured remotes
+```
 
 ### Examples
 
 Add a remote scope to local scope.
 
-    `bit remote add <scope url>`
+`bit remote add <scope url>`
 
 List all remote scopes configured to locaol scope.
 
-    `bit remote`
+`bit remote`
 
 Remove a remote scope
 
-    `bit remote rm <scope name>`
+`bit remote rm <scope name>`
 
 ---
 
@@ -358,7 +358,7 @@ search-cmd - Search a component in a scope.
 
 ### Synopsis
 
-    `bit search [--scope | -s]="scope name" [--reindex | -r]`
+`bit search [--scope | -s]="scope name" [--reindex | -r]`
 
 ### Description
 
@@ -368,23 +368,23 @@ Each scope has its own index of components. You can tell a scope to reindex itse
 
 ### Options
 
-    ```
-    -s, --scope
-        Select in which of the remote scopes to search in.
+```
+-s, --scope
+    Select in which of the remote scopes to search in.
 
-    -r, --reindex
-        Preform a reindex for all components in scope before running the search.
-    ```
+-r, --reindex
+    Preform a reindex for all components in scope before running the search.
+```
 
 ### Examples
 
 Search for a component in a scope.
 
-    `bit search "< search query> -s <scope name>`
+`bit search "< search query> -s <scope name>`
 
 Reindex and then perform a search.
 
-    `bit search "< search query> -s <scope name> -r`
+`bit search "< search query> -s <scope name> -r`
 
 ---
 
@@ -396,7 +396,7 @@ show-cmd - Show metadata of a given component.
 
 ### Synopsis
 
-    `bit show [--inline | -i] [component name]
+`bit show [--inline | -i] [component name]
 
 ### Description
 
@@ -404,24 +404,24 @@ Shows name, description, environment, docs, version, date.... of a component.
 
 ### Options
 
-    ```
-    -i, --inline
-        Shows data of component in inline_components folder
-    ```
+```
+-i, --inline
+    Shows data of component in inline_components folder
+```
 
 ### Examples
 
 Print data of local component.
 
-    `bit show @this/<component name>`
+`bit show @this/<component name>`
 
 Print data of a remote component.
 
-    `bit show <component name`
+`bit show <component name`
 
 print data of a component in inline_components.
 
-    `bit show -i <component name>`
+`bit show -i <component name>`
 
 ---
 
@@ -432,7 +432,7 @@ Bit-status - Show status of components in modification.
 
 ### Synopsis
 
-    `bit status`
+`bit status`
 
 ### Description
 Displays list of all components in current workspace. Shows the state for each component.
@@ -459,13 +459,13 @@ Runs a component test suite using the testing environment defined for the compon
 
 ### Options
 
-    ``` 
-    -i, --inline
-        Run tests on a component in inline_components
-    ``` 
+``` 
+-i, --inline
+    Run tests on a component in inline_components
+``` 
 
 ### Examples
 
 Run a test suite.
 
-    `bit test @this/<component name>`.
+`bit test @this/<component name>`.
