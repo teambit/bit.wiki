@@ -98,9 +98,11 @@ Using Bit to create a local scope for your project.
 
 6. Require Bit in your code, and call the component:
 
-    ```require('bit-node')
+    ```
+    require('bit-node')
 
-    bit(<component-name>)```
+    bit(<component-name>)
+    ```
 
     This module is used to resolve the name of the component, and call it from your code.
 
