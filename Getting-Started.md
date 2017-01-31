@@ -10,61 +10,62 @@ Head over to the [installation](install) section
 ### Creating your first component
 
 Using Bit to create a local scope for your project.
-1. Open a terminal app, browse to your project folder and type: 
 
-`bit init`
-
-This generates Bit’s configuration file named bit.json and a .bit directory (which you should add to your .gitignore).
+1. Open a terminal app, browse to your project folder and type:
+    
+    `bit init`
+    
+    This generates Bit’s configuration file named bit.json and a .bit directory (which you should add to your .gitignore).
 
 2. Create a Bit component:
     
-`bit create <component name>`
-
-This creates an implementation file in the [inline_components](artifacts.md) folder.
+    `bit create <component name>`
+    
+    This creates an implementation file in the [inline_components](artifacts.md) folder.
 
 3. Write the component's code in the `impl.js` file created for the component.
 
 4. Get the status of all components in your project using:
+    
+    `bit status`
 
-`bit status`
-
-You'll see all components you have in your project, with it's location and status.
+    You'll see all components you have in your project, with it's location and status.
 
 5. Install the `bit-node` module using [NPM](npmjs.org) or [Yarn](http://yarnpkg.com).
 
 6. Require Bit in your code, and call the component:
+    
+    ```
+    require('bit-node')
 
-```
-require('bit-node')
-
-bit(<component-name>)
-```
-
-This module is used to resolve the name of the component, and call it from your code.
+    bit(<component-name>)
+    ```
+    
+    This module is used to resolve the name of the component, and call it from your code.
 
 7. Commit the component to move it from `inline_components` to your [local scope](artifacts.md)
-
-`bit commit <component name>`
-
-By doing so you commit the changes from your development environment to Bit's staging area.
-
-This action extracts the component out of your project, and making it isolated to be ready to distribute.
+    
+    `bit commit <component name>`
+    
+    By doing so you commit the changes from your development environment to Bit's staging area.
+    
+    This action extracts the component out of your project, and making it isolated to be ready to distribute.
 
 8. Issue another status command to view the changes:
-
-`bit status`
+    
+    `bit status`
 
 9. Connect the project's local scope to a [remote scope](artifacts.md)
-
-`bit remote add <remove name>`
-
-Remote scopes can be self hosted, or created in [BitSrc](https://bitsrc.io).
+    
+    `bit remote add <remove name>`
+    
+    Remote scopes can be self hosted, or created in [BitSrc](https://bitsrc.io).
 
 10. Now you can export the component to the remote scope.
-
-`bit export <component name> <remote scope>`
-
-This publish your isolated component to the remote server, making it usable by other team members across repositories.
+    
+    `bit export <component name> <remote scope>`
+    
+    This publish your isolated component to the remote server, making it usable by other team members across repositories.
 
 ### Editing and Updating Components
 
@@ -74,21 +75,21 @@ For example, the first version of a component will be 1, the second will be 2 an
 Bit components are a part of your code and workflow, so you can edit your Bit components inline.
 
 1. Move the component to the inline_bits folder:
+        
+    `bit modify <component name>`
     
-`bit modify <component name>`
-
-This command moves the component from the isolated list of components to become an integral part of your project.
-Edit the component as much as you like.
+    This command moves the component from the isolated list of components to become an integral part of your project.
+    Edit the component as much as you like.
 
 2. Commit the changes you have made to the component to your staging area.
-
-`bit commit <component name>`
+    
+    `bit commit <component name>`
 
 3. Now the component is ready to be updated to the remote scope. To do so, run this command:
-
-`bit export <component name> <remote scope>`
-
-Now your changes will be published to the remote scope as a new version for the same component.
+    
+    `bit export <component name> <remote scope>`
+    
+    Your changes will be published to the remote scope as a new version for the same component.
 
 ### Setting a Bit scope
 
@@ -97,17 +98,17 @@ Every Bit server hosts a single scope (you can host multiple servers on the same
 Follow these steps to host your own server:
 
 1. Create a directory on your machine.
-
-`mkdir ~/bit/utils`
+    
+    `mkdir ~/bit/utils`
 
 2. Install Bit on the machine. (see install instructions)
 
 3. Initialize a bare Bit scope in the new folder.
-
-`cd ~/bit/utils && bit init --bare`
+    
+    `cd ~/bit/utils && bit init --bare`
 
 4. In your own development machine, use the `remote` command to add the new remote scope to your project.
-
-`bit remote add <path to scope>`
+    
+    `bit remote add <path to scope>`
 
 Alternitevly you can use [BitSrc](https://bitsrc.io) to host as many public/private scopes as you want. [Click here](advanced.md) for additional instructions.
