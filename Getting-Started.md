@@ -3,7 +3,7 @@ It’s easy, give it a try.
 
 ## Installation
 
-Head over to the [installation](install.md) section
+Head over to the [installation](install) section
 
 ## Typical Bit Workflows
 
