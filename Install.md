@@ -8,8 +8,10 @@ Homebrew - Bit can be installed via Homebrew package manager:
 
 On Debian or Ubuntu Linux, you can install Bit via our Debian package repository. Configure it using this command
 
-`curl http://104.154.76.155:8081/artifactory/api/gpg/key/public | sudo apt-key add -
-sudo sh -c "echo 'deb http://104.154.76.155:8081/artifactory/bit-deb all main' >> /etc/apt/sources.list"`
+```
+curl http://104.154.76.155:8081/artifactory/api/gpg/key/public | sudo apt-key add -
+sudo sh -c "echo 'deb http://104.154.76.155:8081/artifactory/bit-deb all main' >> /etc/apt/sources.list"
+```
 
 Then simply install using
 
@@ -28,7 +30,9 @@ Then simply install using
 #### Windows
 There are two installation methods for Windows.
 1. **Download installer** - You can download a msi file and run it.
-Installation can be found [here](http://104.154.76.155:8081/artifactory/bit-msi/bit-0.1.1-unsigned.msi).
+
+    Installation can be found [here](http://104.154.76.155:8081/artifactory/bit-msi/bit-0.1.1-unsigned.msi).
+
 2. **Chocolatey** - Bit can be installed via Chocolatey:
 
     `choco install bit`
