@@ -29,6 +29,7 @@ Then simply install using
 
 #### Windows
 There are two installation methods for Windows.
+
 1. **Download installer** - You can download a msi file and run it.
 
     Installation can be found [here](http://104.154.76.155:8081/artifactory/bit-msi/bit-0.1.1-unsigned.msi).
