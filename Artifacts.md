@@ -1,0 +1,163 @@
+In this section we’ll define all the various entities in Bit’s eco-system and explain the relationships between them. If you have any questions, feel free to ask.
+
+## Components
+Components are the core entities managed by Bit. 
+
+A single component contains the definition, tests and code for an atomic functionality.
+
+
+This aligns with the Unix philosophy of building tools that do one thing, and do it well - but for code (functionality). So you can reuse them whenever and wherever you require a specific functionality, while still having all your components managed in a specific place for easy upgrades and fixes.
+
+Creating, sharing, finding and importing components is done via the CLI util.
+
+A component can be one file that includes the implementation of the functionality, but can also contain two additional files:
+
+1. spec - contains tests. 
+2. bit.json - store dependencies, description, etc.
+
+Create and export your first component.
+
+## Versioning components
+
+Bit favours reliability and predictability. Component versions are incremental. You don't get to choose the version number. Whenever a component is being updated, Bit increments the version. Each version is handled as an independent component. When updating a component, you actually create a new one with the same name and a new version number.
+
+This simplified versioning makes maintenance much easier and helps prevent breaking changes.You can find further elaboration in Bit’s design philosophy section. 
+Automating components boilerplate
+
+Today, most code goes through some sort of ‘build’ process. When running tests, it also goes through a testing process. To support this process, we’ve designed Bit to have an internal boilerplating engine to allow easy building and testing of components.
+
+This feature is called ‘environments’.
+
+Thanks to this feature, components can build and run anywhere.
+
+This feature tells Bit how, and with which tool to run the build and test processes. These parameters are defined in the bit.json file, so they are shipped with the component itself.
+
+When you require to build or test a component, Bit will use this setting to download the requirements and compile or test your code.
+
+All you have to do is state the requirements, and let Bit do the rest.
+
+You can find further elaboration in Bit’s environments section. 
+
+## Scopes
+
+Scopes are where components are stored.
+
+Each project is fitted with a local scope to host the components being used in this project.
+
+You can also host scopes on remote servers, to reuse and collaborate. By doing so, you enable multiple team members to be connected to certain scopes (developers, CI/CD tools...). 
+
+Scopes also store all the dependencies for each component. This makes the process of downloading dependencies as fast as possible.
+
+You can also connect a remote scope to other remote scopes, creating an interconnected scopes network. 
+
+You can learn more about scoping in the Advanced section.
+Creating scopes
+Whenever you run ‘bit init’ you create a local scope.
+
+All actions performed on components happen within scopes. Bit resolves and decides which scope is the current scope to run the command on by going up the directory tree to find the nearest scope. 
+
+Note - you can import components without having a scope by using the flag --no-scope.
+
+Scopes can be interconnected between themselves to form a network. 
+By implementing a network, scopes can share components as dependencies.
+
+You can read more about this topic at the Network of Bit servers section.
+
+## Environments and scopes
+
+Environments are Bit components. 
+
+This means that a scope manages environments alongside the components themselves. 
+
+This enables Bit to provide you with all the tools to manage environments just like you would manage components.
+
+Each time you build or test a component you don't have the requirements for, Bit will download it for you. This way the scope ensures that a component can run everywhere, just like any other Bit component.
+
+    Note - You can set your default build and test environments in your scope, so all created components will use them by default. This saves time and effort while creating a smooth workflow.
+
+## Bit Boxes
+
+Pun intended.
+
+Code such as functions, classes and APIs all have a context in the form of a namespace. Bit also want you to provide context for every component you create.
+To provide components with context, Bit lets you sort them into boxes.
+
+Boxes are on a lower hierarchy level than scopes, but higher than the components themselves. A box is a prefix to the component's name, with ‘\’ used as a delimiter between the box and the component's names. 
+
+It's not mandatory to set a box, but it will help to better organize components within your scopes, and make your code more readable and easier to find and use.
+
+If you do not set a box, the component will automatically be stored in the ‘global’ box.
+Create box
+To create a box you need to create a component with a prefix of a box name, and Bit will create the box for you.
+
+bit create array\sort # create a the component 'sort' in the 'array' box'.
+
+To use components within boxes, you append the box name to the component's name when calling it. For example:
+
+bit.('array\sort');
+
+## Inline_components
+
+When creating or modifying components, the inline_components folder acts as a development environment for code components. 
+
+Components found in the inline_components folder are separated from your code, and are managed by Bit while not yet belonging to any scope (local or remote). 
+
+Once you are done writing (or modifying) a component, you can commit the changes using the ‘commit’ command. This command takes your component, packages it, and exports it to the project’s local scope. 
+
+Once a component is in the local scope, you can push it to a remote scope, to be shared and reused in other projects, or by other team members.
+
+Important notes:
+* It is considered best practice try and keep the inline_components empty. You should only have components in there if you are currently working on them.
+* This folder must be a part of your project, so it can't be in .gitignore file (for example).
+
+### Workflow around inline_components
+
+#### Creating components
+
+1. ‘Bit create’ - adds an empty component to inline_components.
+2. Implement the functionality
+    Use ‘bit build’ and ‘bit test’ as necessary
+3. ‘Bit commit’ will commit the component to the local scope
+4. ‘Bit push’ exports the component from the local scope to the remote one.
+
+#### Modify component
+
+1. ‘Bit import’ to download a component
+2. ‘Bit modify’ takes the component out from the local scope to your development environment (inline_components)
+3. ‘Bit commit’ will commit the changes you’ve made back to the local scope and increment its version.
+4. ‘Bit push’ will push the new version back to the remote repository.
+5. Use ‘bit status’ whenever needed to get exact data on the location and state of each component.
+
+## Environments
+
+Making sure code can run everywhere is hard. To ease this process, Bit implements 'environments'.
+
+You can define your code's build and test requirements. Bit will then make sure all requirements are met when using a components. Taking the load of building a boilerplate to run code from you, to Bit.
+
+### Build environments
+
+Some programming languages need some sort of compiling done in order for them to run. If you use such language, Bit will make sure that the code you write will be able to build anywhere.
+
+Define in bit.json the required build tool your code needs. Bit will use it to get all requirements so it can build it on any environment.
+
+The build environment is a component with a set of requirements and an API for Bit to use.
+
+When you run 'bit build', Bit will download the build component and it's dependencies. Bit will use it to build your code within the scope. The outcome of this action will be a `dist` file that can run without any boilerplating.
+
+### Test environments 
+
+There are many libraries designated to run test cases for code. Each developer chooses the one right for him.
+
+Like build environments, Bit also support another type of environments for running tests.
+
+When running 'bit test', Bit imports the configured test environments with it's dependencies. Using the imported environment, Bit runs the tests. Bit gets the output from the test results, and outputs it to you.
+
+To run tests Bit uses a Bit component which provides an API to run the test suite with the specific test tool.
+
+### Writing Your Own Environments
+
+Bit does not contain  build or test libraries. So you need to extend it to support your specific programming language and tooling. What you need to do is to implement a component designed to build or test using a specific library. Use a scope to host it, so you can reuse it later as a dependency for other components.
+
+**TODO list the APIs users need to implement**
+
+You can search [BitSrc](https://bitsrc.io) for existing environments.
