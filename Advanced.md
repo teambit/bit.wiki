@@ -37,7 +37,7 @@ Keep your APIs short, simple, and easy to remember.
 
 ### YAGNI
 
-[YAGNI](https://en.wikipedia.org/wiki/Youaren%27tgonnaneedit).
+[YAGNI](https://en.wikipedia.org/wiki/You_aren't_gonna_need_it).
 
 ### Avoid globals
 
