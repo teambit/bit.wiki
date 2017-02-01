@@ -1,1 +1,1 @@
-Contact us at team@bitsrc.io
+team@bitsrc.io
