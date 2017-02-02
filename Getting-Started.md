@@ -57,7 +57,7 @@ Using Bit to create a local scope for your project.
 
 9. Connect the project's local scope to a [remote scope](artifacts.md)
     
-    `bit remote add <remove name>`
+    `bit remote add <remote name>`
     
     Remote scopes can be self hosted, or created in [BitSrc](https://bitsrc.io).
 
@@ -69,7 +69,7 @@ Using Bit to create a local scope for your project.
 
 ### Editing and Updating Components
 
-First, a few notes about verioning - Bit doesn’t use semantic versioning. Instead, it supports only incremented component versioning.
+First, a few notes about versioning - Bit doesn’t use semantic versioning. Instead, it supports only incremented component versioning.
 For example, the first version of a component will be 1, the second will be 2 and so forth.
 
 Bit components are a part of your code and workflow, so you can edit your Bit components inline.
