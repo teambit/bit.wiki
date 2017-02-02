@@ -2,15 +2,15 @@
 
 Homebrew - Bit can be installed via Homebrew package manager:
 
-`brew install ***`
+`brew install bit`
 
 #### Debian/Ubuntu Linux
 
 On Debian or Ubuntu Linux, you can install Bit via our Debian package repository. Configure it using this command
 
 ```
-curl ***c | sudo apt-key add -
-sudo sh -c "echo '*** all main' >> /etc/apt/sources.list"
+curl https://bitsrc.jfrog.io/bitsrc/api/gpg/key/public | sudo apt-key add -
+sudo sh -c "echo 'deb http://bitsrc.jfrog.io/bitsrc/bit-deb all main' >> /etc/apt/sources.list"
 ```
 
 Then simply install using
@@ -21,7 +21,7 @@ Then simply install using
 
 On CentOS, Fedora and RHEL, you can install Bit via our RPM package repository.
 
-`sudo wget *** -O /etc/yum.repos.d/bitsrc.repo`
+`sudo wget http://assets.bitsrc.io/bitsrc.repo -O /etc/yum.repos.d/bitsrc.repo`
 
 Then simply install using
 
@@ -32,11 +32,11 @@ There are two installation methods for Windows.
 
 1. **Download installer** - You can download a msi file and run it.
 
-    Installation can be found [here](***t).
+    Installation can be found [here](https://api.bitsrc.io/release/msi/latest).
 
 2. **Chocolatey** - Bit can be installed via Chocolatey:
 
-    `choco install ***`
+    `choco install bit`
 
 #### Other
 
@@ -44,10 +44,10 @@ There are two installation methods for Windows.
 
 If you have NPM installed, you can use it to install Bit:
 
-`npm install --global ***`
+`npm install --global bit-cli`
 
 ##### Yarn
 
 If you have Yarn installed, you can use it to install Bit:
 
-`Yarn global add ***`
+`Yarn global add bit-cli`
