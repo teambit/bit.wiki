@@ -1,5 +1,34 @@
 Here we'll talk about some advanced matters in Bit.
 
+## Best practices for Git based projects
+
+### .gitignore
+
+Add the following entries to your .gitignore
+
+```
+.bit
+components
+inline_components
+```
+
+## Building NPM modules
+
+### .npmignore
+
+When building NPM modules, add these entries to your .npmignore
+
+```
+.bit
+inline-components
+```
+
+This will make sure that the consumer of your package will not need to install Bit-CLI in order to use your package.
+
+### package.json
+
+make sure that `bit-node` is a part of your package dependencies in your package.json file.
+
 ## Best practices for Bit components
 
 ### Naming
