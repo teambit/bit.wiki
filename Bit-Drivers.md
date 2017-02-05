@@ -12,16 +12,16 @@ In this doc we will describe all currently available drivers.
 
 Bit's first fully supported programming language is JavaScript.
 
-You can find the Bit-node driver codebase [here](https://github.com/teambit/bit-node).
+You can find the Bit-node driver codebase [here](https://github.com/teambit/bit-js).
 
-### Installing Bit-node.
+### Installing Bit-js.
 
 Bit Node driver is distributed like any other JavaScript package - using [NPM](https://www.npmjs.com/package/bit-node).
 
-To install bit-node package, run:
+To install bit-js package, run:
 
 ```sh
-npm install bit-node -s
+npm install bit-js -s
 ```
 
 This will add the bit-node package as a dependency.
@@ -31,7 +31,7 @@ This will add the bit-node package as a dependency.
 To use Bit components within your JS code you need to first require bit-node:
 
 ```js
-const bit = require('bit-node');
+const bit = require('bit-js');
 ```
 
 Now it's a matter of calling the right components, like so:
