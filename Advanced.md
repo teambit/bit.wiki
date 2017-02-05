@@ -1,7 +1,5 @@
 Here we'll talk about some advanced matters in Bit.
 
-## Best practices for Git based projects
-
 ### .gitignore
 
 Add the following entries to your .gitignore
@@ -13,6 +11,8 @@ inline_components
 ```
 
 ## Building NPM modules
+
+Some pointers to when you are building NPM modules that are using Bit components.
 
 ### .npmignore
 
