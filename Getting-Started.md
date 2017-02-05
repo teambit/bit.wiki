@@ -35,13 +35,15 @@ Using Bit to create a local scope for your project.
 
 6. Require Bit in your code, and call the component:
     
-    ```
+    ```js
     require('bit-node')
 
     bit(<component-name>)
     ```
     
     This module is used to resolve the name of the component, and call it from your code.
+
+    Read more about Bit drivers [here](Bit-Drivers).
 
 7. Commit the component to move it from `inline_components` to your [local scope](artifacts.md)
     
