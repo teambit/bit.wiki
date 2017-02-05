@@ -31,12 +31,12 @@ Using Bit to create a local scope for your project.
 
     You'll see all components you have in your project, with it's location and status.
 
-5. Install the `bit-node` module using [NPM](npmjs.org) or [Yarn](http://yarnpkg.com).
+5. Install the `bit-js` module using [NPM](npmjs.org) or [Yarn](http://yarnpkg.com).
 
 6. Require Bit in your code, and call the component:
     
     ```js
-    require('bit-node')
+    require('bit-js')
 
     bit(<component-name>)
     ```
