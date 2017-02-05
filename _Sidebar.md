@@ -9,6 +9,7 @@
 * [Bit Boxes](Artifacts#bit-boxes)
 * [Bit Environments](Artifacts#environments)
 * [Bit Drivers](Bit-Drivers)
+  * [JavaScript](Bit-Drivers#javascript)
 * [Advanced Topics](Advanced)
   * [Best Practices](Advanced#best-practices-for-bit-components)
   * [Design Philosophy](Advanced#bit-design-philosophy)
