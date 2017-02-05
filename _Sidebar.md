@@ -10,7 +10,7 @@
 * [Bit Environments](Artifacts#environments)
 * [Bit Drivers](Bit-Drivers)
 * [Advanced Topics](Advanced)
-  * [Best Practices](dvanced#best-practices-for-bit-components)
+  * [Best Practices](Advanced#best-practices-for-bit-components)
   * [Design Philosophy](Advanced#bit-design-philosophy)
   * [Dependencies](Advanced#dependencies)
   * [Versioning](Advanced#versioning)
