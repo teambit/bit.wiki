@@ -1,12 +1,18 @@
-Bit is an open-source distributed code component manager.
-It enables you to get rid of code duplications without publishing packages. Exporting components takes seconds. Finding and reusing them anywhere is even simpler.
+Bit is a distributed, fast and language-agnostic code component manager designed for easy use, maintenance and discovery of code components.
 
-1. Isolated component environment make sure every component can be built and run anywhere. 
+Bit allows you to easily extract reusable code components from your code and reuse them acros sprojects. You can manage all your components in one place, and use them anywhere you like without creating any code duplications. It also makes components easy to find and collaborate on. 
 
-2. On-export dependency resolution reduces build time. 
+This philosophy provides Bit with some major advantages:
 
-3. Bit’s scoping mechanism makes it possible to extract and reuse a component anywhere.
+* **Fast component extraction and reuse.** Extracting a component requires nothing but one file for implementation (and one for testing). Exporting a component takes seconds in a local workflow.
+* **Easy maintenance.** Easily maintain all your code components in one place. Features like isolated environment and simplified versioning make life very easy.
+* **Components are simple to find.** Bit comes with a built-in functional search and a simple scoping mechanism to find components created by you, your team or the community.
+* **On-export offline dependency resolution** means components are immutable during download and include all their dependencies (no more “left-pad”).
+* **An isolated component environment** with a boiler-plate engine means exporting takes seconds, while components can build and run anywhere.
+* Using only the code you actually need makes applications **lighter and faster.**
+* Bit is **distributed.**
+Using Bit you can create any functionality by composing smaller pieces together. It also enables you to get rid of code duplications without having to publish a horde of tiny packages. 
 
-4. A smart functional search makes it easy to find components created by you, your team or the community and put them to use.
+Give it a try. 
 
 To learn the basics of Bit, head over to the [Getting started](Getting-Started) guide. Additional commands can be found [here](CLI-Reference).
