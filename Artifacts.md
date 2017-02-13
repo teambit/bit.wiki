@@ -35,9 +35,9 @@ Whenever a component is being updated, Bit increments the version. Each version 
 This simplified versioning makes maintenance easier and helps prevent breaking changes. 
 You can find further elaboration in Bit’s design philosophy section. 
 
-Today, most code goes through some version of CI and ‘build’ processes. Bit was designed to do that for you. Components are stored, built and tested all in your [Scope](Artifacts#scopes). Scopes also manage your component versions.
+Today, most code goes through some CI and ‘build’ process. Bit was designed to do that for you. Components are stored, managed, built and tested all in your [Scope](Artifacts#scopes). 
 
-Thanks to these features, components managed by Bit can build and run anywhere.
+As a result, components managed by Bit can build and run anywhere.
 
 You can instruct Bit which tool to use in order to run the build and test processes. These parameters are defined in the bit.json file, so they are shipped with the component itself.
 
