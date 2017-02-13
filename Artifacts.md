@@ -130,7 +130,9 @@ To do so, you can define the required environment within the [component's defini
 When you build or test a component you don't have the requirements needed for, Bit will download it for you. 
 This way the scope ensures that every bit component can build and run everywhere.
 
-Note - You can set your default build and test environments in your scope, so all created components will use them by default. This saves time and effort while creating a smoother workflow.
+Note - It is possible set your default build and test environments for your scope, so all created components will use them by default. This saves time and effort while creating a smoother workflow. 
+
+This can be done in the scope's bit.json file.
 
 ## Bit Boxes
 
