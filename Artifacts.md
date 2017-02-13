@@ -54,10 +54,13 @@ You can find further elaboration in Bit’s [environments](Artifacts#environment
 **What are scopes**
 
 Scopes are one of the most important and valuable aspects of Bit.
+The most basic role of scopes is to group and organize components together.
 
-Each component belongs in a scope (or multiple scopes). The scope's name appears in the component's name path (which consists of owner/scope/box/component).
+Each component belongs in a scope (or multiple scopes). therefore, the scope's name appears in the component's name path (which consists of owner/scope/box/component).
 
+However, scopes do much more than that.
 Scopes are where components are stored, tested, built and integrate with each other.
+We'll get to that later.
 
 There are two kinds of scopes: Local and Remote.
 
@@ -89,9 +92,6 @@ Setting up your own remote scope on a local machine is also possible and you can
 For help in creating your own automatic resolver feel free to contact us - we love to help.
 
 **Scopes store, manage, test and build components**
-
-The most basic role of scopes is to group and organize components together.
-However, scopes do much more than that.
 
 Scopes takes care of components' entire lifecycle all the way from storing and version management, through build and test execution all the way to faster [dependency management and resolution] (Advanced#dependencies). 
 Here are some of the things your scopes does for you:
