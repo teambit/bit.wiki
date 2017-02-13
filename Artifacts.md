@@ -71,16 +71,22 @@ Although the local scope does everything a remote scope does (store, verison man
 **remote scope**
 
 The best way to work with Bit and enjoy its full advantages is to work with a remote scope.
-There are three ways to work with a remote scope:
+Components should be first committed to your local project's scope, then exported to a remote scope.
+
+By doing so, you enable multiple team members to be connected to the same scopes making it easy to reuse components and collaborate. You can connect a remote scope to other remote scopes, creating an interconnected scopes network. 
+
+There are three ways to set up a remote scope:
 
 1. Use Bit's automatic resolver.
 2. Use a `remote add` command to manually set up your own remote scope.
 3. Write and config your own automatic resolver.
 
 Using Bit's automated resolver saves you the trouble of setting up a remote scope on your machine.
-It is configured to connect to a remote scope created for free on the [bitsrc servers](https://www.bitsrc.io). 
+It is configured to connect to a remote scope created for free on the bitsrc servers where (almost) everything is being taken care of for you. You can learn more at the bitsrc site (https://www.bitsrc.io).
 
-You can also host scopes on remote servers. By doing so, you enable multiple team members to be connected to the same scopes making it easy to reuse components and collaborate. You can connect a remote scope to other remote scopes, creating an interconnected scopes network. 
+Setting up your own remote scope on a local machine is also possible and you can [learn more here](Getting-Started#setting-a-bit-scope).
+
+For help in creating your own automatic resolver feel free to contact us - we love to help.
 
 **Scopes store, manage, test and build components**
 
