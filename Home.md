@@ -2,7 +2,7 @@ Bit is a distributed, fast and language-agnostic code component manager designed
 
 Bit allows you to extract code components from your code in seconds and reuse them across repositories and microservices without creating duplications. 
 
-Components are stored and managed in [Scopes](Getting-Started)Scopes.
+Components are stored and managed in [Scopes](Bit scopes).
 Scopes takes care of your components entire lifecycle from storing and version management, through build and test execution all the way to faster dependency management. It also makes your components easy to find with a built-in semantic search and a simple scoping mechanism. 
 
 This philosophy provides Bit with some major advantages:
