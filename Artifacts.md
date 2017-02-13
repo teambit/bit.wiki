@@ -132,26 +132,28 @@ This way the scope ensures that every bit component can build and run everywhere
 
 Note - It is possible set your default build and test environments for your scope, so all created components will use them by default. This saves time and effort while creating a smoother workflow. This can be done in the scope's bit.json file.
 
-## Bit Boxes
+## Bit Boxes (pun intended)
 
-Pun intended.
+**What are boxes** 
 
-Code such as functions, classes and APIs all have a context in the form of a namespace. Bit also want you to provide context for every component you create.
-To provide components with context, Bit lets you sort them into boxes.
+Bit also want you to provide context for every component you create.
+To provide components with context, Bit helps you sort them into boxes inside your scope.
 
 Boxes are on a lower hierarchy level than scopes, but higher than the components themselves. A box is a prefix to the component's name, with ‘\’ used as a delimiter between the box and the component's names. 
 
 It's not mandatory to set a box, but it will help to better organize components within your scopes, and make your code more readable and easier to find and use.
 
 If you do not set a box, the component will automatically be stored in the ‘global’ box.
-Create box
-To create a box you need to create a component with a prefix of a box name, and Bit will create the box for you.
 
-bit create array\sort # create a the component 'sort' in the 'array' box'.
+**Create box**
 
-To use components within boxes, you append the box name to the component's name when calling it. For example:
+To create a box you need to create a component with a prefix of a box name, and Bit will automatically create the box for you withing the relevant scope.
 
-bit.('array\sort');
+Example: `bit create array\sort` # create the component 'sort' in the 'array' box.
+
+To use components within boxes, you can append the box name to the component's name when calling it. 
+
+Example: bit.('array\sort');
 
 ## Inline_components
 
