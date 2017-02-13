@@ -61,14 +61,14 @@ Scopes are where components are stored, tested, built and integrate with each ot
 
 There are two kinds of scopes: Local and Remote.
 
-**local scope**
+**local scopes**
 
 Each project is fitted with a local scope to host the components being used in this project. Your local scope is your "staging area" where your reusable components can be easily extracted to from your project.
 
 A local scope is automatically created for your project when you issue a [bit init command](getting-started).
 Although the local scope does everything a remote scope does (store, verison managment, build, testing, dependency resoltuion and more- see below), it is best used as a staging area for components before being exported to your remote scopes.
 
-**remote scope**
+**remote scopes**
 
 The best way to work with Bit and enjoy its full advantages is to work with a remote scope.
 Components should be first committed to your local project's scope, then exported to a remote scope.
