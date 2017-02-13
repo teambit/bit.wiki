@@ -64,14 +64,14 @@ We'll get to that later.
 
 There are two kinds of scopes: Local and Remote.
 
-**local scopes**
+**Local scopes**
 
 Each project is fitted with a local scope to host the components being used in this project. Your local scope is your "staging area" where your reusable components can be easily extracted to from your project.
 
 A local scope is automatically created for your project when you issue a [bit init command](getting-started).
 Although the local scope does everything a remote scope does (store, verison managment, build, testing, dependency resoltuion and more- see below), it is best used as a staging area for components before being exported to your remote scopes.
 
-**remote scopes**
+**Remote scopes**
 
 The best way to work with Bit and enjoy its full advantages is to work with a remote scope.
 Components should be first committed to your local project's scope, then exported to a remote scope.
@@ -113,7 +113,7 @@ All actions performed on components happen within scopes. Bit resolves and decid
 
 Note - you can import components without having a scope by using the flag `--no-scope`.
 
-**scopes network**
+**Scopes network**
 
 Scopes can be interconnected between themselves to form a network. 
 By implementing a network, scopes can share components as dependencies.
@@ -157,17 +157,19 @@ Example: bit.('array\sort');
 
 ## Inline_components
 
-When creating or modifying components, the inline_components folder acts as a development environment for code components. 
+The inline_components folder acts as a development environment for code components. 
+
+Creating or modifying a component can be done directly from your Inline folder, without having to create a new project or switching contexts. This is a key part in Bit's fast and smooth workflow for creating and maintaining components.
 
 Components found in the inline_components folder are separated from your code, and are managed by Bit while not yet belonging to any scope (local or remote). 
 
-Once you are done writing (or modifying) a component, you can commit the changes using the ‘commit’ command. This command takes your component, packages it, and exports it to the project’s local scope. 
+Once you are done writing (or modifying) a component, you can commit the changes using the ‘commit’ command. This command packages your component and runs the Bit CI cycle to test and build the component. The final result is extracted from your inline folder to the project’s local scope.
 
-Once a component is in the local scope, you can push it to a remote scope, to be shared and reused in other projects, or by other team members.
+Once a component is in the local scope, you can `bit export` it to a remote scope, to be shared and reused in other projects, or by other team members.
 
 Important notes:
 * It is considered best practice try and keep the inline_components empty. You should only have components in there if you are currently working on them.
-* This folder must be a part of your project, so it can't be in .gitignore file (for example).
+* This folder must be a part of your project, so it can't be in the .gitignore file (for example).
 
 ### Workflow around inline_components
 
