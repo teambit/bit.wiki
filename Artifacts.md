@@ -23,28 +23,27 @@ A component can consist of one file that includes the implementation of the func
 1. spec - contains tests
 2. bit.json - store dependencies, description, etc.
 
+Bit was built to provide a fast and convenient workflow suited for code components.
 The best way to learn more is to [create and export your first component](Getting-Started#typical-bit-workflows).
 
 ## Versioning components
 
-Bit favours reliability and predictability. Component versions are incremental. You don't get to choose the version number. Whenever a component is being updated, Bit increments the version. Each version is handled as an independent component. When updating a component, you actually create a new one with the same name and a new version number.
+Bit favours reliability and predictability. To support this principles, component versions are incremental. 
 
-This simplified versioning makes maintenance much easier and helps prevent breaking changes.You can find further elaboration in Bit’s design philosophy section. 
-Automating components boilerplate
+Whenever a component is being updated, Bit increments the version. Each version is handled as an independent component. When updating a component, you actually create a new one with the same name and a new version number.
 
-Today, most code goes through some sort of ‘build’ process. When running tests, it also goes through a testing process. To support this process, we’ve designed Bit to have an internal boilerplating engine to allow easy building and testing of components.
+This simplified versioning makes maintenance easier and helps prevent breaking changes. 
+You can find further elaboration in Bit’s design philosophy section. 
 
-This feature is called ‘environments’.
+Today, most code goes through some version of CI and ‘build’ processes. Bit was designed to do that for you. Components are stored, built and tested all in your [Scope](Artifacts#scopes). Scopes also manage your component versions.
 
-Thanks to this feature, components can build and run anywhere.
+Thanks to these features, components managed by Bit can build and run anywhere.
 
-This feature tells Bit how, and with which tool to run the build and test processes. These parameters are defined in the bit.json file, so they are shipped with the component itself.
+You can instruct Bit which tool to use in order to run the build and test processes. These parameters are defined in the bit.json file, so they are shipped with the component itself.
 
-When you require to build or test a component, Bit will use this setting to download the requirements and compile or test your code.
+When you require to build or test a component, Bit will use these settings to download the requirements and compile or test your code.
 
-All you have to do is state the requirements, and let Bit do the rest.
-
-You can find further elaboration in Bit’s environments section. 
+You can find further elaboration in Bit’s [environments](Artifacts#environments) section. 
 
 ## Scopes
 
