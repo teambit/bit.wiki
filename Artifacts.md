@@ -7,7 +7,9 @@ A code component is the smallest and most focused functionality that handles a s
 Reusable code components should be focused, executable, encapsulated and testable pieces of code.
 
 Bit was built to handle these components.
-A component within Bit consists of a minimum of 1 file (Implementation itself) and a maximum of 3 files (Implementations, specs and definition). This is the bare minimum required to effectively manage and use atomic functionalities. This paradigm aligns with the Unix philosophy of building tools that do one thing and do it well. 
+A component within Bit consists of a minimum of 1 file (Implementation itself) and a maximum of 3 files (Implementations, specs and definition). 
+
+This is the bare minimum required to effectively manage and use atomic functionalities. This paradigm aligns with the Unix philosophy of building tools that do one thing and do it well. 
 
 
 Bit manages the [component's complete lifecycle](Artifacts#scopes) from publishing to storing + CI and all the way to finding and reusing. 
