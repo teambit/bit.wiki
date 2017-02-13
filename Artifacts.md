@@ -28,7 +28,7 @@ The best way to learn more is to [create and export your first component](Gettin
 
 ## Versioning components
 
-** Incremental versioning**
+**Incremental versioning**
 
 Bit favors reliability and predictability. To support these principles, component versions are incremental. 
 
@@ -37,7 +37,7 @@ Whenever a component is being updated, Bit increments the version. Each version 
 This simplified versioning makes maintenance easier and helps prevent breaking changes. 
 You can find further elaboration in Bit’s design philosophy section. 
 
-** Scopes manage versioning for you**
+**Scopes manage versioning for you**
 
 Today, most code goes through some CI and ‘build’ process. Bit was designed to do that for you. Components are stored, managed, built and tested all in your [Scope](Artifacts#scopes). 
 
