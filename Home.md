@@ -1,6 +1,8 @@
 Bit is a distributed, fast and language-agnostic code component manager designed for easy use, maintenance and discovery of code components.
 
-Bit allows you to easily extract reusable code components from your code and reuse them acros sprojects. You can manage all your components in one place, and use them anywhere you like without creating any code duplications. It also makes components easy to find and collaborate on. 
+Bit allows you to extract code components from your code in seconds and reuse them across repositories and microservices without creating duplications. 
+
+Bit takes care of your components entire lifecycle from storing and version management, through build and test execution all the way to faster dependency management. It also makes your components easy to find with a built-in semantic search and a simple scoping mechanism. 
 
 This philosophy provides Bit with some major advantages:
 
