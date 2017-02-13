@@ -163,7 +163,7 @@ Creating or modifying a component can be done directly from your Inline folder, 
 
 Components found in the inline_components folder are separated from your code, and are managed by Bit while not yet belonging to any scope (local or remote). 
 
-Once you are done writing (or modifying) a component, you can commit the changes using the ‘commit’ command. This command packages your component and runs the Bit CI cycle to test and build the component. The final result is extracted from your inline folder to the project’s local scope.
+Once you are done writing (or modifying) a component, you can commit the changes using the `bit commit` command. This command packages your component and runs the Bit CI cycle to test and build the component. The final result is extracted from your inline folder to the project’s local scope.
 
 Once a component is in the local scope, you can `bit export` it to a remote scope, to be shared and reused in other projects, or by other team members.
 
