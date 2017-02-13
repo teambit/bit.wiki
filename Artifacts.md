@@ -2,7 +2,7 @@ In this section we’ll define all the various entities in Bit’s eco-system an
 
 ## Components
 
-**intro**
+**Reusable components**
 
 Code components are the core entities managed by Bit. 
 
