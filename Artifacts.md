@@ -2,7 +2,7 @@ In this section we’ll define all the various entities in Bit’s eco-system an
 
 ## Components
 
-**Reusable components**
+**Reusable code components**
 
 Code components are the core entities managed by Bit. 
 
@@ -51,12 +51,27 @@ You can find further elaboration in Bit’s [environments](Artifacts#environment
 
 ## Scopes
 
-Scopes are one of the most important aspects of Bit.
+**What are scopes**
+
+Scopes are one of the most important and valuable aspects of Bit.
+
+Each component belongs in a scope (or multiple scopes). The scope's name appears in the component's name path (which consists of owner/scope/box/component).
 
 Scopes are where components are stored, tested, built and integrate with each other.
-Scopes takes care of components' entire lifecycle all the way from storing and version management, through build and test execution all the way to faster [dependency management and resolution] (Advanced#dependencies). 
 
-Scopes save you the need to manage a repository + package + CI for each component by managing the component's entire lifecycle for you:
+There are two kinds of scopes: Local and Remote.
+
+Each project is fitted with a local scope to host the components being used in this project. Your local scope is your "staging area" where your reusable components can be easily extracted to from your project.
+
+You can also host scopes on remote servers. By doing so, you enable multiple team members to be connected to the same scopes making it easy to reuse components and collaborate. You can connect a remote scope to other remote scopes, creating an interconnected scopes network. 
+
+**Scopes store, manage, test and build components**
+
+The most basic role of scopes is to group and organize components together.
+However, scopes do much more than that.
+
+Scopes takes care of components' entire lifecycle all the way from storing and version management, through build and test execution all the way to faster [dependency management and resolution] (Advanced#dependencies). 
+Here are some of the things your scopes does for you:
 
 * Store and version management.
 * Test execution and build.
@@ -64,12 +79,6 @@ Scopes save you the need to manage a repository + package + CI for each componen
 * On-export dependency management and resolution (faster and more predictable).
 * Making components easy to find (semantic code search).
 * Cross component compatibility.
-
-There are two kinds of scopes: Local and Remote.
-
-Each project is fitted with a local scope to host the components being used in this project. Your local scope is your "staging area" where your reusable components can be easily extracted to from your project.
-
-You can also host scopes on remote servers. By doing so, you enable multiple team members to be connected to the same scopes making it easy to reuse components and collaborate. You can connect a remote scope to other remote scopes, creating an interconnected scopes network. 
 
 You can learn more about scoping in the Advanced section.
 
