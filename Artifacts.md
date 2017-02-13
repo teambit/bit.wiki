@@ -16,13 +16,14 @@ Bit was built to handle these components and make them reusable to avoid code du
 Bit manages the [component's complete lifecycle](Artifacts#scopes) from publishing to storing + CI and all the way to finding and reusing. 
 
 The most basic way to handle code components with Bit is via the CLI util.
+Basic commands can be used to create and export your component to the project's local scope (see below), import and modify it or export the component to a remote scope.
 
-A component can consist of one file that includes the implementation of the functionality, but can also contain two additional files:
+A component can consist of one file that includes the implementation of the functionality, but can also contain two additional (recommended) files:
 
-1. spec - contains tests. 
+1. spec - contains tests
 2. bit.json - store dependencies, description, etc.
 
-Here is how to you [create and export your first component](Getting-Started#typical-bit-workflows).
+The best way to learn more is to [create and export your first component](Getting-Started#typical-bit-workflows).
 
 ## Versioning components
 
