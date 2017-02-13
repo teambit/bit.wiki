@@ -11,7 +11,7 @@ Reusable code components should be focused, executable, encapsulated and testabl
 
 Bit was built to handle these components and make them reusable to avoid code duplications. It also allows to compose larger functionalities by using components as building blocks.
 
-**Components handled by Bit**
+**How Bit handles code components**
 
 Bit manages the [component's complete lifecycle](Artifacts#scopes) from publishing to storing + CI and all the way to finding and reusing. 
 
