@@ -78,7 +78,7 @@ There are three ways to work with a remote scope:
 3. Write and config your own automatic resolver.
 
 Using Bit's automated resolver saves you the trouble of setting up a remote scope on your machine.
-It is configured to connect to a remote scope created for free on the [bitsrc servers](www.bitsrc.io). 
+It is configured to connect to a remote scope created for free on the [bitsrc servers](https://www.bitsrc.io). 
 
 You can also host scopes on remote servers. By doing so, you enable multiple team members to be connected to the same scopes making it easy to reuse components and collaborate. You can connect a remote scope to other remote scopes, creating an interconnected scopes network. 
 
