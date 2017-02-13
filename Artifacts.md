@@ -107,16 +107,18 @@ You can learn more by [giving it a try](getting-started)
 
 ## Creating scopes
 
-Whenever you run ‘bit init’ you create a local scope.
+Whenever you run `bit init` you create a local scope.
 
 All actions performed on components happen within scopes. Bit resolves and decides which scope is the current scope to run the command on by going up the directory tree to find the nearest scope. 
 
-Note - you can import components without having a scope by using the flag --no-scope.
+Note - you can import components without having a scope by using the flag `--no-scope`.
+
+**scopes network**
 
 Scopes can be interconnected between themselves to form a network. 
 By implementing a network, scopes can share components as dependencies.
 
-You can read more about this topic at the Network of Bit servers section.
+You can read more about this topic at the [Network of Bit servers](Advanced#bits-distributed-network) section.
 
 ## Environments and scopes
 
