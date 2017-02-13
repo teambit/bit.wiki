@@ -1,27 +1,28 @@
 In this section we’ll define all the various entities in Bit’s eco-system and explain the relationships between them. If you have any questions, feel free to ask.
 
 ## Components
+
+**intro**
+
 Code components are the core entities managed by Bit. 
 
 A code component is the smallest and most focused functionality that handles a single responsibility.
 Reusable code components should be focused, executable, encapsulated and testable pieces of code.
 
-Bit was built to handle these components.
-A component within Bit consists of a minimum of 1 file (Implementation itself) and a maximum of 3 files (Implementations, specs and definition). 
+Bit was built to handle these components and make them reusable to avoid code duplications. It also allows to compose larger functionalities by using components as building blocks.
 
-This is the bare minimum required to effectively manage and use atomic functionalities. This paradigm aligns with the Unix philosophy of building tools that do one thing and do it well. 
-
+**Components handled by Bit**
 
 Bit manages the [component's complete lifecycle](Artifacts#scopes) from publishing to storing + CI and all the way to finding and reusing. 
 
-The most basic way to handle code components with Bit is done via the CLI util.
+The most basic way to handle code components with Bit is via the CLI util.
 
-A component can be one file that includes the implementation of the functionality, but can also contain two additional files:
+A component can consist of one file that includes the implementation of the functionality, but can also contain two additional files:
 
 1. spec - contains tests. 
 2. bit.json - store dependencies, description, etc.
 
-Create and export your first component.
+Here is how to you [create and export your first component](Getting-Started#typical-bit-workflows).
 
 ## Versioning components
 
