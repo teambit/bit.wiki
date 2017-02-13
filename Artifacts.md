@@ -40,13 +40,15 @@ You can find further elaboration in Bit’s environments section.
 
 ## Scopes
 
-Scopes are where components are stored.
+Scopes are where components are stored, tested, built and integrate with each other.
+
+Bit takes care of components entire lifecycle all the way from storing and version management, through build and test execution all the way to faster [dependency management and resolution] (Advanced#dependencies). 
 
 Each project is fitted with a local scope to host the components being used in this project.
 
-You can also host scopes on remote servers, to reuse and collaborate. By doing so, you enable multiple team members to be connected to certain scopes (developers, CI/CD tools...). 
+You can also host scopes on remote servers. By doing so, you enable multiple team members to be connected to the same scopes making it easy to reuse components and collaborate.
 
-Scopes also store all the dependencies for each component. This makes the process of downloading dependencies as fast as possible.
+Scopes also store all the dependencies for each component. This makes the process of downloading dependencies as fast as possible (limited only by bandwidth). 
 
 You can also connect a remote scope to other remote scopes, creating an interconnected scopes network. 
 
