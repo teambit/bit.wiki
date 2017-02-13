@@ -120,17 +120,17 @@ By implementing a network, scopes can share components as dependencies.
 
 You can read more about this topic at the [Network of Bit servers](Advanced#bits-distributed-network) section.
 
-## Environments and scopes
+## CI environments and scopes
 
-Environments are Bit components. 
+Apart from storing components, scopes also manage the CI cycles for your components.
 
-This means that a scope manages environments alongside the components themselves. 
+For each component, the scope manages also take care of building and testing this component.
+To do so, you can define the required environment within the [component's definition file](Artifacts#components).
 
-This enables Bit to provide you with all the tools to manage environments just like you would manage components.
+When you build or test a component you don't have the requirements needed for, Bit will download it for you. 
+This way the scope ensures that every bit component can build and run everywhere.
 
-Each time you build or test a component you don't have the requirements for, Bit will download it for you. This way the scope ensures that a component can run everywhere, just like any other Bit component.
-
-    Note - You can set your default build and test environments in your scope, so all created components will use them by default. This saves time and effort while creating a smooth workflow.
+Note - You can set your default build and test environments in your scope, so all created components will use them by default. This saves time and effort while creating a smoother workflow.
 
 ## Bit Boxes
 
