@@ -40,20 +40,30 @@ You can find further elaboration in Bit’s environments section.
 
 ## Scopes
 
+Scopes are one of the most important aspects of Bit.
+
 Scopes are where components are stored, tested, built and integrate with each other.
+Scopes takes care of components' entire lifecycle all the way from storing and version management, through build and test execution all the way to faster [dependency management and resolution] (Advanced#dependencies). 
 
-Bit takes care of components entire lifecycle all the way from storing and version management, through build and test execution all the way to faster [dependency management and resolution] (Advanced#dependencies). 
+Scopes save you the need to manage a repository + package + CI for each component by managing the component's entire lifecycle for you:
 
-Each project is fitted with a local scope to host the components being used in this project.
+* Store and version management.
+* Test execution and build.
+* Quick consumption and maintenance using the different bit commands (import, modify, etc.).
+* On-export dependency management and resolution (faster and more predictable).
+* Making components easy to find (semantic code search).
+* Cross component compatibility.
 
-You can also host scopes on remote servers. By doing so, you enable multiple team members to be connected to the same scopes making it easy to reuse components and collaborate.
+There are two kinds of scopes: Local and Remote.
 
-Scopes also store all the dependencies for each component. This makes the process of downloading dependencies as fast as possible (limited only by bandwidth). 
+Each project is fitted with a local scope to host the components being used in this project. Your local scope is your "staging area" where your reusable components can be easily extracted to from your project.
 
-You can also connect a remote scope to other remote scopes, creating an interconnected scopes network. 
+You can also host scopes on remote servers. By doing so, you enable multiple team members to be connected to the same scopes making it easy to reuse components and collaborate. You can connect a remote scope to other remote scopes, creating an interconnected scopes network. 
 
 You can learn more about scoping in the Advanced section.
-Creating scopes
+
+## Creating scopes
+
 Whenever you run ‘bit init’ you create a local scope.
 
 All actions performed on components happen within scopes. Bit resolves and decides which scope is the current scope to run the command on by going up the directory tree to find the nearest scope. 
