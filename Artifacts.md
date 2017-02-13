@@ -85,7 +85,9 @@ There are three ways to set up a remote scope:
 3. Write and config your own automatic resolver.
 
 Using Bit's automated resolver saves you the trouble of setting up a remote scope on your machine.
-It is configured to connect to a remote scope created for free on the bitsrc servers where (almost) everything is being taken care of for you. You can learn more at the bitsrc site (https://www.bitsrc.io).
+It is configured to connect to a remote scope created for free on the bitsrc servers where (almost) everything is being taken care of for you. You can learn more about easily [setting remote scopes with SSH communication](Getting-Started#setting-a-bit-scope).
+
+To connect to the servers you will need to 
 
 Setting up your own remote scope on a local machine is also possible and you can [learn more here](Getting-Started#setting-a-bit-scope).
 
