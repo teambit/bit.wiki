@@ -9,9 +9,10 @@ Code components are the core entities managed by Bit.
 A code component is the smallest atomic functionality that handles a single responsibility.
 Reusable code components should be focused, executable, encapsulated and testable pieces of code.
 
-Bit was built to handle these components and make them reusable to avoid code duplications. It also allows to compose larger functionalities by using components as building blocks.
+Bit was built to handle these components and make them reusable across repositories, microservices etc. 
+It also allows to compose larger functionalities by using components as building blocks.
 
-**How Bit handles code components**
+**How Bit handles components**
 
 Bit manages the [component's complete lifecycle](Artifacts#scopes) from publishing to storing + CI and all the way to finding and reusing. 
 
