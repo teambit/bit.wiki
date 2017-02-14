@@ -8,9 +8,9 @@ This workflow includes 3 major steps:
 
 Here are a few things you should know before you start:
 
-* **Components** Are the core entities managed by Bit. They contain a minimum of one file (implementation) and a maximum of three file (+ tests and definition). They are created or modified in your project's inline folder.
-* **Scopes** Are where your components are kept. They also build and run tests for your components. Scopes also take care of version management and dependency resolution. Local scopes are created per-project. REemote scopes allow you to collaborate with others and use components across repositories and projects.
-* **Remote scopes** Can be set by you on your local machine. You can also use the [bitsrc](https://www.bitsrc.io) hub and set up free secure remote scopes and consume components contributed by others. 
+* **Components** are the core entities managed by Bit. They contain a minimum of one file (implementation) and a maximum of three file (+ tests and definition). They are created or modified in your project's inline folder.
+* **Scopes** are where your components are kept. They also build and run tests for your components. Scopes also take care of version management and dependency resolution. Local scopes are created per-project. REemote scopes allow you to collaborate with others and use components across repositories and projects.
+* **Remote scopes** can be set by you on your local machine. You can also use the [bitsrc](https://www.bitsrc.io) hub and set up free secure remote scopes and consume components contributed by others. 
 
 ## Installation
 
