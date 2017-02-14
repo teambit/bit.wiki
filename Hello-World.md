@@ -48,7 +48,7 @@ bit('helloWorld')(); // run the component
 * Run the code - `node index.js`
 You should see an output saying ‘hello world’.
 
-###Commit a component
+### Commit a component
 Our ‘hello-world’ component is currently in development mode, and is still not a part of our project. To extract it we need to commit the changes we’ve made to the component to our local scope.
 * `bit status`
 * `bit commit hello-world ‘hi there’`
@@ -61,7 +61,7 @@ The component is commited, and ready to be exported to an external scope, so it 
 For this toturial we will use BitSrc to host a public scope, and export our ‘hello-world’ component.
 First - you need to sign up to BitSrc - link
 After signing up, click on the ‘create scope’ button. Select a name for the scope, add a description if you want, and make sure that the ‘public’ permission is set.
-Bit uses SSH to comminicate with scopes, head over to this tutorial to learn how to create an upload SSH key to your BitSrc account.
+Bit uses SSH to comminicate with scopes, head over to [this tutorial](Manage-SSH-Keys) to learn how to create an upload SSH key to your BitSrc account.
 
 ### Export component to BitSrc
 Now to the final part of the tutorial - run `bit export @this/hello-world <username>.<scopename>`
