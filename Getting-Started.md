@@ -1,12 +1,12 @@
 The best way to start is to experience the most basic workflow of Bit.
 
-This workflow includes 3 major steps:
+This workflow includes 3 main steps:
 
 1. Create your first component and export it to your local scope
 2. Connect to / set a remote scope and export your component
 3. Modify and update your component with simple commands
 
-Here are a few things you should know before you start:
+Here are 3 main things you should know before you start:
 
 * **Components** are the core entities managed by Bit. They contain a minimum of one file (implementation) and a maximum of three file (+ tests and definition). They are created or modified in your project's inline folder.
 * **Scopes** are where your components are kept. They also build and run tests for your components. Scopes also take care of version management and dependency resolution. Local scopes are created per-project. REemote scopes allow you to collaborate with others and use components across repositories and projects.
