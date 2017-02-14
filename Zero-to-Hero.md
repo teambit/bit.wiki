@@ -116,13 +116,13 @@ To add tests, we need to modify the component, and afterwards re-export it.
 1. To set a component for modification, we need to ask Bit to move it to the `inline_components` directory.
   `bit modify <username>.<scopename>/isString`
 2. Now open the specs file, and add these additional tests
-  ```js
-  it('should return false if `1` is passed', () => {
-    expect(isString(1)).to.equal(false);
+```js
+it('should return false if `1` is passed', () => {
+  expect(isString(1)).to.equal(false);
 
-  it('should return false if `[]` is passed', () => {
-    expect(isString([1]])).to.equal(false);
-  ```
+it('should return false if `[]` is passed', () => {
+  expect(isString([1]])).to.equal(false);
+```
 3. Rerun all tests, to validate that they pass - `bit test -i isString`
 4. Now we need to commit changes - `bit commit isString 'more tests'`
 5. Finally, re-export the component - `bit export @this/isString <username>.<scopename>`
@@ -140,11 +140,11 @@ We'll start by creating another project, initialize a Bit scope, import a compon
 4. Import and save the `isString` component you just created - `bit import -s <username>.<scopename>/isString`
 5. Create a new application - `touch index.js`
 6. Add the following code to the application
-  ```js
-  const bit = require('bit-js');
-  isString = bit('isString');
-  console.log(isString('hi there'));
-  ```
+```js
+const bit = require('bit-js');
+isString = bit('isString');
+console.log(isString('hi there'));
+```
 7. Run the application - `node index.js`
 
 Hoorah! now you are a Bit-Hero!!!
