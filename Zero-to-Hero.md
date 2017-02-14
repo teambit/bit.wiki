@@ -1,1 +1,6 @@
-This tutorial will take you from zero knowledge in Bit to creating a reusable code component, written in [Flow](https://flowtype.org), with tests running on [Mocha](https://mochajs.org), and written in [Chai](https://chaijs.com). Use the component in your code. Export it to [BitSrc](https://bitsrc.io), modify it, and reuse in another project.
+This tutorial will take you from zero knowledge in Bit to:
+* Creating a reusable code component, written in [Flow](https://flowtype.org).
+* Test component using [Mocha](https://mochajs.org) and [Chai](https://chaijs.com).
+* Use the component in your code. 
+* Export component to [BitSrc](https://bitsrc.io).
+* Reuse component in another project.
