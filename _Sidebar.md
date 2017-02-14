@@ -17,4 +17,6 @@
   * [Versioning](Advanced#versioning)
   * [Discoverability](Advanced#discovering-code-components)
   * [Distributed Network](Advanced#bits-distributed-network)
+* [BitSrc Tutorials](BitSrc-tutorials)
+  * [Hello World](hello-world)
 * [CLI Commands](CLI-Reference)
