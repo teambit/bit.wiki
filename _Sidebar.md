@@ -1,5 +1,5 @@
 * [Introduction](home)
-* [Installations](install)
+* [Installation](install)
 * [Getting started](getting-started)
   * [Basic workflow](Getting-Started#typical-bit-workflows)
   * [Update components](Getting-Started#editing-and-updating-components)
