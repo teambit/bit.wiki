@@ -1,3 +1,5 @@
+In this step-by-step guide you'll learn how to create, use and update your first reusable code component.
+
 ### Install Bit on your computer
 Bit is an open source CLI tool designed to simplify the process of creating, managing and using reusable code component.
 * [MacOS](install#macos)
