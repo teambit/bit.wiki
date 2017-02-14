@@ -17,8 +17,11 @@ All projects that use Bit, must have a local scope. This so the scope will manag
 To create a local scope:
 
 1. Open a terminal application.
-2. Create a directory for your project
-  `bit init`
+2. Create a directory for your project, and init a new scope for it (you can do it for existing projects later on, but we are working on our new zero-to-herp project)
+```sh
+mkdir zero-to-hero
+bit init
+```
 3. Run `bit status` to see the state of the scope.
 
 Now you have a local scope ready to host reusable code components for your project.
