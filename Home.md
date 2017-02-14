@@ -8,15 +8,22 @@ Scopes takes care of your components entire lifecycle from storing and version m
 
 This philosophy provides Bit with some major advantages:
 
-* **Fast component extraction and reuse.** Extracting a component requires nothing but one file for implementation (and one for testing). Exporting a component takes seconds in a local workflow.
-* **Easy maintenance.** Easily maintain all your code components in one place. Features like isolated environment and simplified versioning make life very easy.
-* **Components are simple to find.** Bit comes with a built-in functional search and a simple scoping mechanism to find components created by you, your team or the community.
-* **On-export offline dependency resolution** means components are immutable during download and include all their dependencies (no more “left-pad”).
-* **An isolated component environment** with a boiler-plate engine means exporting takes seconds, while components can build and run anywhere.
-* Using only the code you actually need makes applications **lighter and faster.**
-* Bit is **distributed.**
-Using Bit you can create any functionality by composing smaller pieces together. It also enables you to get rid of code duplications without having to publish a horde of tiny packages. 
+* **Fast & Easy component export.** Easily export a component to be reused in any repository by you or your friends.
 
-Give it a try. 
+* **Component management & CI.** Bit handles a component's full life cycle from creation within the project to storing and CI cycles (build and test) and all the way to simple find and reuse.
+
+* **Components can build and run anywhere.** Bit manages the CI environment for each component to make sure it can build and run anywhere.
+
+* **Versioning management.** Bit takes care of version management with a simplified incremental versioning for easier update and maintenance.
+
+* **Built-in semantic search engine.** Easily find code components in local and remote locations.
+
+* **On-export dependency resolution.** A faster, more reliable dependency resolution as dependencies are kept within the component itself.
+
+* **Quick consumption and modification of components.** Using simple commands such as import, modify etc.
+
+* **Distributed.** Multiple backups, works offline and supports any workflow.
 
 To learn the basics of Bit, head over to the [Getting started](Getting-Started) guide. Additional commands can be found [here](CLI-Reference).
+
+Give it a try.
