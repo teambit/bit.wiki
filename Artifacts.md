@@ -6,7 +6,7 @@ In this section we’ll define all the various entities in Bit’s eco-system an
 
 Code components are the core entities managed by Bit. 
 
-A code component is the smallest and most focused functionality that handles a single responsibility.
+A code component is the smallest atomic functionality that handles a single responsibility.
 Reusable code components should be focused, executable, encapsulated and testable pieces of code.
 
 Bit was built to handle these components and make them reusable to avoid code duplications. It also allows to compose larger functionalities by using components as building blocks.
