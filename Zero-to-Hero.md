@@ -10,3 +10,106 @@ This tutorial will take you from zero knowledge in Bit to:
 2. Sign up to [BitSrc](https://bitsrc.io).
 3. [Create an upload SSH public key](manage-ssh-keys) to your BitSrc account.
 4. Bonus - do the [hello world](hello-world) tutorial.
+
+## Initialize a new Bit scope
+All projects that use Bit, must have a local scope. This so the scope will manage all the components your project requires and uses.
+
+To create a local scope:
+
+1. Open a terminal application.
+2. Create a directory for your project
+  `bit init`
+3. Run `bit status` to see the state of the scope.
+
+Now you have a local scope ready to host reusable code components for your project.
+
+## Setting up your project default environments
+In our project, we will work with Flow and test with Mocha and Chai. This means that we want all our components to have these settings as defaults, so that the scope will know how to run each component.
+
+You can read more about this feature in the [environments](Artifacts#environments) section.
+
+1. Import the [Flow environment](https://bitsrc.io/bit/envs/compilers/flow) to your local scope, and set it as default to all newly created components:
+  `bit import -cs bit.envs/compilers/flow`
+2. Import the [Mocha-Chai environment](https://bitsrc.io/bit/envs/testers/mocha-chai) to your local scope, and set it as default to all newly created components:
+  `bit import -cs bit.envs/testers/flow`
+
+## Create a reusable code components
+For this example, let's create a code components that does a very simple task. Verifying if an object is a string.
+
+1. Create a new component - `bit create -s isString`
+2. This creates the directory structure for our new component in the [inline_directory]() folder. Run `tree inline_components` to see it's structure.
+3. Open the impl.js file that was created for the component: `open inline_components/global/isString/impl.js`
+4. Paste this implementation to the file:
+```js
+/**
+ * determines whether `val` is a string.
+ * @param {*} val reference to test.
+ * @returns {boolean}
+ * @example
+ * ```js
+ *  isString('') // => true
+ *  isString(1) // => false
+ * ```
+ */
+module.exports = function isString(val: string): boolean {
+  return typeof val === 'string';
+};
+```
+5. Open the specs.js: `open inline_components/global/isString/specs.js`
+6. Paste this implementation:
+```js
+import { expect } from 'chai';
+
+const isString = require(__impl__);
+
+describe('#isString()', () => {
+  it('should return true if `foo` is passed', () => {
+    expect(isString('foo')).to.equal(true);
+  });
+});
+```
+
+Alright, now our component is implemented. The next this is to build it, and run its tests. This is doable using Bit as well.
+
+1. Run `bit build -i isString` - to build the component.
+2. `bit test -i isString` will test, and output the results of the tests.
+
+Yay! Our component is working!
+
+## Using a code component in your project
+Now that you have `isString` working, the next thing to do is use it in your code.
+
+To do so we will need to install Bit's JS driver, reuqire it in your code, and use the component.
+
+1. Install Bit-js - `npm install -s bit-js`
+2. Create an application - `touch index.js`
+3. Open the file, and add these lines:
+```js
+const bit = require('bit-js');
+isString = bit('isString');
+console.log(isString('hi there'));
+```
+4. Now simply run the application `node index.js`
+
+## Commit your code
+To truly make the code component a different entity from your project, you need to commit the changes from your inline_components (well, from your project) to the local scope.
+
+1. `bit commit isString`
+2. You can view the component you just added to your scope: `bit show @this/isString`
+3. Use `bit status` to get a clear view of all components in your local scope.
+
+## Export code component
+What is the use of creating a reusable code component, if we are not exporting it to a place which other people can use?
+
+1. Head to [BitSrc](https://bitsrc.io) and create a new scope.
+2. Export the component to the remote scope `bit export @this/isString <username>.<scopename>`
+3. Browse to the scope you added the component to, and see the component:
+  * All docs from code are formatted to be the documentation you now see in the site.
+  * Tests results summary is listed in a table right below the docs.
+  * Head over to the 'code' tab to view the component's code.
+
+## Modify
+TODO
+
+## Reuse in another project
+TODO
