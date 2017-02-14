@@ -6,7 +6,7 @@ This tutorial will take you from zero knowledge in Bit to:
 * Reuse component in another project.
 
 ### Prerequisites
-1. [Install bit on you computer](install).
+1. [Install bit on your computer](install).
 2. Sign up to [BitSrc](https://bitsrc.io).
 3. [Create an upload SSH public key](manage-ssh-keys) to your BitSrc account.
 4. Bonus - do the [hello world](hello-world) tutorial.
@@ -24,7 +24,7 @@ To create a local scope:
 Now you have a local scope ready to host reusable code components for your project.
 
 ## Setting up your project default environments
-In our project, we will work with Flow and test with Mocha and Chai. This means that we want all our components to have these settings as defaults, so that the scope will know how to run each component.
+In our project, we will work with Flow and test with Mocha and Chai. This means that we want all our components to have these settings as default so that your scope will know how to run each component.
 
 You can read more about this feature in the [environments](Artifacts#environments) section.
 
@@ -33,11 +33,11 @@ You can read more about this feature in the [environments](Artifacts#environment
 2. Import the [Mocha-Chai environment](https://bitsrc.io/bit/envs/testers/mocha-chai) to your local scope, and set it as default to all newly created components:
   `bit import -cs bit.envs/testers/flow`
 
-## Create a reusable code components
-For this example, let's create a code components that does a very simple task. Verifying if an object is a string.
+## Create a reusable code component
+For this example, let's create a code component that performs a very simple task: verifying if an object is a string.
 
 1. Create a new component - `bit create -s isString`
-2. This creates the directory structure for our new component in the [inline_directory]() folder. Run `tree inline_components` to see it's structure.
+2. This creates the directory structure for our new component in the [inline_directory]() folder. You can run `tree inline_components` to see it's structure.
 3. Open the impl.js file that was created for the component: `open inline_components/global/isString/impl.js`
 4. Paste this implementation to the file:
 ```js
@@ -69,7 +69,7 @@ describe('#isString()', () => {
 });
 ```
 
-Alright, now our component is implemented. The next this is to build it, and run its tests. This is doable using Bit as well.
+Alright! now our component is implemented. The next thing we want to do is build it and run its tests. Yeah, Bit does that too.
 
 1. Run `bit build -i isString` - to build the component.
 2. `bit test -i isString` will test, and output the results of the tests.
@@ -79,7 +79,7 @@ Yay! Our component is working!
 ## Using a code component in your project
 Now that you have `isString` working, the next thing to do is use it in your code.
 
-To do so we will need to install Bit's JS driver, reuqire it in your code, and use the component.
+To do so we will need to install Bit's JS driver, require it in your code, and use the component.
 
 1. Install Bit-js - `npm install -s bit-js`
 2. Create an application - `touch index.js`
@@ -92,26 +92,26 @@ console.log(isString('hi there'));
 4. Now simply run the application `node index.js`
 
 ## Commit your code
-To truly make the code component a different entity from your project, you need to commit the changes from your inline_components (well, from your project) to the local scope.
+To truly make the code component a different entity from your project, you need to commit the changes from your inline_components (well, from your project) to your local scope.
 
 1. `bit commit isString`
 2. You can view the component you just added to your scope: `bit show @this/isString`
 3. Use `bit status` to get a clear view of all components in your local scope.
 
 ## Export code component
-What is the use of creating a reusable code component, if we are not exporting it to a place which other people can use?
+What is the use of creating a reusable code component, if we are not exporting it to a place where other people can use it?
 
 1. Head to [BitSrc](https://bitsrc.io) and create a new scope.
 2. Export the component to the remote scope `bit export @this/isString <username>.<scopename>`
 3. Browse to the scope you added the component to, and see the component:
-  * All docs from code are formatted to be the documentation you now see in the site.
-  * Tests results summary is listed in a table right below the docs.
-  * Head over to the 'code' tab to view the component's code.
+  * All docs from code are formatted and are presented on the component page.
+  * Tests results summary is listed in a table below the docs.
+  * Head over to the 'code' tab to view the component's code and tests.
 
 ## Modify
-Now you see that the specs are a crucial part of a component's identity - let's add more tests to the component, to show people that it is the best way to validate strings!
+Now you see that the specs are a crucial part of a component's identity - let's add more tests to the component, to show people that this is the best way to validate strings!
 
-To add tests, we need to modify the component, and afterwards re-export it.
+To add tests, we need to modify the component and then export it again.
 
 1. To set a component for modification, we need to ask Bit to move it to the `inline_components` directory.
   `bit modify <username>.<scopename>/isString`
@@ -124,10 +124,10 @@ it('should return false if `[]` is passed', () => {
   expect(isString([1]])).to.equal(false);
 ```
 3. Rerun all tests, to validate that they pass - `bit test -i isString`
-4. Now we need to commit changes - `bit commit isString 'more tests'`
+4. Now we need to commit our changes - `bit commit isString 'more tests'`
 5. Finally, re-export the component - `bit export @this/isString <username>.<scopename>`
 
-Open your browser, and view the component. You will see two more tests in the documentation section :)
+Open your browser, and view the component. You will see two more tests passed in the documentation section :)
 
 ## Reuse in another project
 By now you should be a master of creating code components. So let's start to use them in another project!
@@ -147,4 +147,4 @@ console.log(isString('hi there'));
 ```
 7. Run the application - `node index.js`
 
-Hoorah! now you are a Bit-Hero!!!
+Hoorah! you are now a Bit-Hero!!!
