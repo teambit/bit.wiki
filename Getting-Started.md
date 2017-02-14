@@ -16,7 +16,7 @@ Here are a few things you should know before you start:
 
 Head over to the [installation](install) section
 
-## Typical Bit Workflows
+## Get started
 
 ### Creating your first component
 
