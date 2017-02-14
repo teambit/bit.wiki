@@ -106,9 +106,9 @@ Bit components are a part of your code and workflow, so you can edit your Bit co
 
 ### Setting a Bit scope
 
-For your convenience, you can use [bitsrc.io](bitsrc.io), to create a public scope and use instead.
+The most convenient way to set a remote scope would be to create a free scope on [bitsrc.io](bitsrc.io) where you can also contribute and find communtiy components.
 
-Alternitevly, you can host a scope on any POSIX machine (you can host multiple servers on the same machine/VM). All communication is done over SSH. You should already have everything set up for such access to your machine (public keys, firewall rules, etc...), and only focus on the specific requirements to host Bit.
+Alternatively, you can host a scope on any POSIX machine (you can host multiple servers on the same machine/VM). All communication is done over SSH. You should already have everything set up for such access to your machine (public keys, firewall rules, etc...), and only focus on the specific requirements to host Bit.
 
 Follow these steps to host your own server:
 
