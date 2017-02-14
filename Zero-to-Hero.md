@@ -109,7 +109,42 @@ What is the use of creating a reusable code component, if we are not exporting i
   * Head over to the 'code' tab to view the component's code.
 
 ## Modify
-TODO
+Now you see that the specs are a crucial part of a component's identity - let's add more tests to the component, to show people that it is the best way to validate strings!
+
+To add tests, we need to modify the component, and afterwards re-export it.
+
+1. To set a component for modification, we need to ask Bit to move it to the `inline_components` directory.
+  `bit modify <username>.<scopename>/isString`
+2. Now open the specs file, and add these additional tests
+  ```js
+  it('should return false if `1` is passed', () => {
+    expect(isString(1)).to.equal(false);
+
+  it('should return false if `[]` is passed', () => {
+    expect(isString([1]])).to.equal(false);
+  ```
+3. Rerun all tests, to validate that they pass - `bit test -i isString`
+4. Now we need to commit changes - `bit commit isString 'more tests'`
+5. Finally, re-export the component - `bit export @this/isString <username>.<scopename>`
+
+Open your browser, and view the component. You will see two more tests in the documentation section :)
 
 ## Reuse in another project
-TODO
+By now you should be a master of creating code components. So let's start to use them in another project!
+
+We'll start by creating another project, initialize a Bit scope, import a component, and use it in our code.
+
+1. Create a new project folder.
+2. Initialize a new scope - `bit init`
+3. Install the Bit-js driver - `npm install bit-js -s`
+4. Import and save the `isString` component you just created - `bit import -s <username>.<scopename>/isString`
+5. Create a new application - `touch index.js`
+6. Add the following code to the application
+  ```js
+  const bit = require('bit-js');
+  isString = bit('isString');
+  console.log(isString('hi there'));
+  ```
+7. Run the application - `node index.js`
+
+Hoorah! now you are a Bit-Hero!!!
