@@ -19,4 +19,5 @@
   * [Distributed Network](Advanced#bits-distributed-network)
 * [BitSrc Tutorials](BitSrc-tutorials)
   * [Hello World](hello-world)
+  * [Manage SSH Keys](Manage-SSH-Keys)
 * [CLI Commands](CLI-Reference)
