@@ -106,15 +106,17 @@ Bit components are a part of your code and workflow, so you can edit your Bit co
 
 ### Setting a Bit scope
 
-Every Bit server hosts a single scope (you can host multiple servers on the same machine/VM). All communication is done over SSH. You should already have everything set up for such access to your machine (public keys, firewall rules, etc...), and only focus on the specific requirements to host Bit.
+For your convenience, you can use [bitsrc.io](bitsrc.io), to create a public scope and use instead.
+
+Alternitevly, you can host a scope on any POSIX machine (you can host multiple servers on the same machine/VM). All communication is done over SSH. You should already have everything set up for such access to your machine (public keys, firewall rules, etc...), and only focus on the specific requirements to host Bit.
 
 Follow these steps to host your own server:
 
-1. Create a directory on your machine.
+1. Install Bit on the machine. (see install instructions)
+
+2. Create a directory on your machine.
     
     `mkdir ~/bit/utils`
-
-2. Install Bit on the machine. (see install instructions)
 
 3. Initialize a bare Bit scope in the new folder.
     
@@ -122,6 +124,4 @@ Follow these steps to host your own server:
 
 4. In your own development machine, use the `remote` command to add the new remote scope to your project.
     
-    `bit remote add <path to scope>`
-
-Alternitevly you can use [BitSrc](https://bitsrc.io) to host as many public/private scopes as you want. [Click here](advanced.md) for additional instructions.
+    `bit remote add ssh|file://<path to scope>`
