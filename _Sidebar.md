@@ -20,4 +20,5 @@
 * [BitSrc Tutorials](BitSrc-tutorials)
   * [Hello World](hello-world)
   * [Manage SSH Keys](Manage-SSH-Keys)
+  * [Zero to Hero](Zero-to-Hero)
 * [CLI Commands](CLI-Reference)
