@@ -3,7 +3,7 @@ This tutorial will take you from zero knowledge in Bit to:
 * Test component using [Mocha](https://mochajs.org) and [Chai](https://chaijs.com).
 * Use the component in your code. 
 * Export component to [bitsrc](https://bitsrc.io).
-* Reuse component in another project.
+* Reuse your component in another project.
 
 ### Prerequisites
 1. [Install bit on your computer](install).
@@ -12,19 +12,19 @@ This tutorial will take you from zero knowledge in Bit to:
 4. Bonus - do the [hello world](hello-world) tutorial.
 
 ## Initialize a new Bit scope
-All projects that use Bit, must have a local scope. This so the scope will manage all the components your project requires and uses.
+All projects that use Bit, must have a local scope. This scope will manage all the components your project requires and uses.
 
 To create a local scope:
 
 1. Open a terminal application.
-2. Create a directory for your project, and init a new scope for it (you can do it for existing projects later on, but we are working on our new zero-to-herp project)
+2. Create a directory for your project, and init a new scope for it (you can do the same for your other projects later on, we are now working on our new zero-to-herp project)
 ```sh
 mkdir zero-to-hero
 bit init
 ```
 3. Run `bit status` to see the state of the scope.
 
-Now you have a local scope ready to host reusable code components for your project.
+We now have a local scope ready to host reusable code components for our project!
 
 ## Setting up your project default environments
 In our project, we will work with Flow and test with Mocha and Chai. This means that we want all our components to have these settings as default so that your scope will know how to run each component.
@@ -37,7 +37,7 @@ You can read more about this feature in the [environments](Artifacts#environment
   `bit import -cs bit.envs/testers/flow`
 
 ## Create a reusable code component
-For this example, let's create a code component that performs a very simple task: verifying if an object is a string.
+For this example, let's create a Javascript code component that performs a very simple task: verifying if an object is a string.
 
 1. Create a new component - `bit create -s isString`
 2. This creates the directory structure for our new component in the [inline_directory]() folder. You can run `tree inline_components` to see it's structure.
@@ -72,7 +72,7 @@ describe('#isString()', () => {
 });
 ```
 
-Alright! now our component is implemented. The next thing we want to do is build it and run its tests. Yeah, Bit does that too.
+Alright! now our component is implemented. The next thing we want to do is to build it and run its tests. Yeah, Bit does that too.
 
 1. Run `bit build -i isString` - to build the component.
 2. `bit test -i isString` will test, and output the results of the tests.
