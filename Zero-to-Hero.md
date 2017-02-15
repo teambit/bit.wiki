@@ -39,7 +39,7 @@ You can read more about this feature in the [environments](Artifacts#environment
 ## Create a reusable code component
 For this example, let's create a Javascript code component that performs a very simple task: verifying if an object is a string.
 
-1. Create a new component - `bit create -s isString`
+1. Create a new component - `bit create -s is-string`
 2. This creates the directory structure for our new component in the [inline_directory]() folder. You can run `tree inline_components` to see it's structure.
 3. Open the impl.js file that was created for the component: `open inline_components/global/isString/impl.js`
 4. Paste this implementation to the file:
