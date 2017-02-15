@@ -8,7 +8,7 @@ This tutorial will take you from zero knowledge in Bit to:
 ### Prerequisites
 1. [Install bit on your computer](install).
 2. Sign up to [bitsrc](https://bitsrc.io).
-3. [Create an upload SSH public key](manage-ssh-keys) to your BitSrc account.
+3. [Create and upload SSH public key](manage-ssh-keys) to your BitSrc account.
 4. Bonus - do the [hello world](hello-world) tutorial.
 
 ## Initialize a new Bit scope
@@ -34,7 +34,7 @@ You can read more about this feature in the [environments](Artifacts#environment
 1. Import the [Flow environment](https://bitsrc.io/bit/envs/compilers/flow) to your local scope, and set it as default to all newly created components:
   `bit import -cs bit.envs/compilers/flow`
 2. Import the [Mocha-Chai environment](https://bitsrc.io/bit/envs/testers/mocha-chai) to your local scope, and set it as default to all newly created components:
-  `bit import -cs bit.envs/testers/flow`
+  `bit import -cs bit.envs/testers/mocha-chai`
 
 ## Create a reusable code component
 For this example, let's create a Javascript code component that performs a very simple task: verifying if an object is a string.
