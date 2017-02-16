@@ -101,7 +101,7 @@ To truly make the code component a different entity from your project, you need 
 2. You can view the component you just added to your scope: `bit show @this/isString`
 3. Use `bit status` to get a clear view of all components in your local scope.
 
-## Export code component
+## Export your component
 What is the use of creating a reusable code component, if we are not exporting it to a place where other people can use it?
 
 1. Head to [BitSrc](https://bitsrc.io) and create a new scope.
@@ -111,7 +111,7 @@ What is the use of creating a reusable code component, if we are not exporting i
   * Tests results summary is listed in a table below the docs.
   * Head over to the 'code' tab to view the component's code and tests.
 
-## Modify
+## Modify your component
 Now you see that the specs are a crucial part of a component's identity - let's add more tests to the component, to show people that this is the best way to validate strings!
 
 To add tests, we need to modify the component and then export it again.
@@ -132,7 +132,7 @@ it('should return false if `[]` is passed', () => {
 
 Open your browser, and view the component. You will see two more tests passed in the documentation section :)
 
-## Reuse in another project
+## Reuse your component in another project
 By now you should be a master of creating code components. So let's start to use them in another project!
 
 We'll start by creating another project, initialize a Bit scope, import a component, and use it in our code.
