@@ -79,7 +79,7 @@ Alright! now our component is implemented. The next thing we want to do is to bu
 
 Yay! Our component is working!
 
-## Use a code component in your project
+## Use your component in your project
 Now that you have `isString` working, the next thing to do is use it in your code.
 
 To do so we will need to install Bit's JS driver, require it in your code, and use the component.
