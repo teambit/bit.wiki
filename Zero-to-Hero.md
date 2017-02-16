@@ -26,7 +26,7 @@ bit init
 
 We now have a local scope ready to host reusable code components for our project!
 
-## Setting up your project default environments
+## Set up your project default environments
 In our project, we will work with Flow and test with Mocha and Chai. This means that we want all our components to have these settings as default so that your scope will know how to run each component.
 
 You can read more about this feature in the [environments](Artifacts#environments) section.
