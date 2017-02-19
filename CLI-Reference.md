@@ -7,7 +7,7 @@ build-cmd - Uses the compiler defined in the bit.json in order to return the com
 ### Synopsis
 
 ```
-Bit build [component name] [-inline | -i]
+Bit build [component ID] [-inline | -i]
 ```
 
 ### Description
@@ -23,11 +23,11 @@ For example - if a component is written in Babel, it will download Babel, and us
 
 Build a specific component.
 
-`Bit build [component name]`
+`Bit build [component ID]`
 
 Build a component in the [inline_components](artifacts.md) folder.
 
-`Bit build [component name] -i`
+`Bit build [component ID] -i`
 
 ---
 
@@ -39,7 +39,7 @@ commit-cmd - Commit a bit to the local scope and adds a log message.
 
 ### Synopsis
 
-`bit commit [component name] "[message]"`
+`bit commit [component ID] "[message]"`
 
 ### Description
 
@@ -69,7 +69,7 @@ Bit-create - Creates a new component in the current scope.
 
 ### Synopsis
 
-`bit create [component name] [--specs | -s] [--json | -j]`
+`bit create [component ID] [--specs | -s] [--json | -j]`
 
 ### Description
 
@@ -89,19 +89,19 @@ This commands creates a new component in the current scope's development environ
 
 Create a component
     
-`bit create [component name]`
+`bit create [component ID]`
 
 Create a component with a specs file
     
-`bit create [component name] -s`
+`bit create [component ID] -s`
 
 Create a component with a bit.json file
     
-`bit create [component name] -j`
+`bit create [component ID] -j`
 
 Create a component with specs and bit.json files
     
-`bit create [component name] -s -j`
+`bit create [component ID] -s -j`
 
 ---
 
@@ -113,7 +113,7 @@ export-cmd - Export a component to a remote scope.
 
 ### Synopsis
 
-`bit export [component name] [remote scope] [--indentity-file | -i]="path to identity file"`
+`bit export [component ID] [remote scope] [--indentity-file | -i]="path to identity file"`
 
 ### Description
 
@@ -130,7 +130,7 @@ Pushes a component from the local '.bit' folder to a remote scope, to update a v
 
 Export a component
     
-`bit export [component name] [remote scope]`
+`bit export [component ID] [remote scope]`
 
 ---
 
@@ -142,7 +142,7 @@ import-cmd - Imports a component to scope.
 
 ### Synopsis
 
-`bit import [component name] [--save | -s] [--tester | -t] [--compiler | -c]`
+`bit import [component ID] [--save | -s] [--tester | -t] [--compiler | -c]`
 
 ### Description
 
@@ -170,15 +170,15 @@ There's no need to set compiler or tester components as dependencies for your sc
 
 Import a component, and set it as a dependency for the current scope.
 
-`bit import <component name>`
+`bit import <component ID>`
 
 Import a component, without saving it as a dependency.
 
-`bit import <component name> -s`
+`bit import <component ID> -s`
 
 Import a component as a build environment, and not set it as a dependency for the project.
 
-`bit import <component name> -c`
+`bit import <component ID> -c`
 
 ---
 
@@ -264,7 +264,7 @@ log-cmd - Show a log of a specific component.
 
 ### Synopsis
 
-`bit log <component name>`
+`bit log <component ID>`
 
 ### Description
 
@@ -274,7 +274,7 @@ Show a log of a spcefic component, including all commit messages. Can run on loc
 
 Show log of a local component
 
-`bit log @this/<component name>`
+`bit log @this/<component ID>`
 
 Show log of a remote component
 
@@ -289,7 +289,7 @@ Bit-modify - Sets a component from local scope for modification.
 
 ### Synopsis
     
-`bit modify [component name]`
+`bit modify [component ID]`
 
 ### Description
 
@@ -301,11 +301,11 @@ When the component is being 'modified', it's in the inline_components folder, wh
 
 Modify a component that is in your local scope.
 
-`bit modify @this/<component name>`
+`bit modify @this/<component ID>`
 
 Mofidy a remote component.
 
-`bit modify <component name>`
+`bit modify <component ID>`
 
 ---
 
@@ -396,7 +396,7 @@ show-cmd - Show metadata of a given component.
 
 ### Synopsis
 
-`bit show [--inline | -i] [component name]
+`bit show [--inline | -i] [component ID]
 
 ### Description
 
@@ -413,15 +413,15 @@ Shows name, description, environment, docs, version, date.... of a component.
 
 Print data of local component.
 
-`bit show @this/<component name>`
+`bit show @this/<component ID>`
 
 Print data of a remote component.
 
-`bit show <component name`
+`bit show <component ID>`
 
 print data of a component in inline_components.
 
-`bit show -i <component name>`
+`bit show -i <component ID>`
 
 ---
 
@@ -451,7 +451,7 @@ test-cmd - Runs a component test suite.
 
 ### Synopsis
 
-`bit test [--inline | -i] [component name]`
+`bit test [--inline | -i] [component ID]`
 
 ### Description
 
@@ -468,4 +468,4 @@ Runs a component test suite using the testing environment defined for the compon
 
 Run a test suite.
 
-`bit test @this/<component name>`.
+`bit test @this/<component ID>`.
