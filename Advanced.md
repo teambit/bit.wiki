@@ -185,7 +185,7 @@ Interconnected scope network
     Distributed code component management is better suited to how we manage code. Centralized solutions for package management are still vital and work well to solve the specific problem of distributing large projects. 
 
 ### Network of Bit scopes
-Bit's distributed architecture adds a complexity when working with Bit on a large scale. All servers needs to be interconnected to truly harness the collaborative nature of Bit.
+Bit's distributed architecture adds a complexity when working with Bit on a large scale. All scopes needs to be interconnected to truly harness the collaborative nature of Bit.
 Imagine creating a new component named Foo, which depends on Bar, which is located in a remote scope named Moon. Now, due to its nature, Foo needs to be pushed to another scope named Sun, and not to Moon.
 So, in order for this scenario to work, both Moon and Sun needs to be connected. Together they form a sort of distributed network storage, so that Sun will be able to access Moon to grab Bar, which is Foo's dependency (more about this process).
 
