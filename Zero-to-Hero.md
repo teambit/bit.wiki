@@ -2,13 +2,13 @@ This tutorial will take you from zero knowledge in Bit to:
 * Creating a reusable code component, written in [Flow](https://flowtype.org).
 * Test component using [Mocha](https://mochajs.org) and [Chai](https://chaijs.com).
 * Use the component in your code. 
-* Export component to [bitsrc](https://bitsrc.io).
+* Export component to [bitsrc.io](https://bitsrc.io).
 * Reuse your component in another project.
 
 ### Prerequisites
 1. [Install bit on your computer](install).
-2. Sign up to [bitsrc](https://bitsrc.io).
-3. [Create and upload SSH public key](manage-ssh-keys) to your BitSrc account.
+2. Sign up to [bitsrc.io](https://bitsrc.io).
+3. [Create an upload SSH public key](manage-ssh-keys) to your BitSrc account.
 4. Bonus - do the [hello world](hello-world) tutorial.
 
 ## Initialize a new Bit scope
@@ -26,7 +26,7 @@ bit init
 
 We now have a local scope ready to host reusable code components for our project!
 
-## Set up your project default environments
+## Setting up your project default environments
 In our project, we will work with Flow and test with Mocha and Chai. This means that we want all our components to have these settings as default so that your scope will know how to run each component.
 
 You can read more about this feature in the [environments](Artifacts#environments) section.
@@ -34,7 +34,7 @@ You can read more about this feature in the [environments](Artifacts#environment
 1. Import the [Flow environment](https://bitsrc.io/bit/envs/compilers/flow) to your local scope, and set it as default to all newly created components:
   `bit import -cs bit.envs/compilers/flow`
 2. Import the [Mocha-Chai environment](https://bitsrc.io/bit/envs/testers/mocha-chai) to your local scope, and set it as default to all newly created components:
-  `bit import -cs bit.envs/testers/mocha-chai`
+  `bit import -cs bit.envs/testers/flow`
 
 ## Create a reusable code component
 For this example, let's create a Javascript code component that performs a very simple task: verifying if an object is a string.
@@ -79,7 +79,7 @@ Alright! now our component is implemented. The next thing we want to do is to bu
 
 Yay! Our component is working!
 
-## Use your component in your project
+## Using a code component in your project
 Now that you have `isString` working, the next thing to do is use it in your code.
 
 To do so we will need to install Bit's JS driver, require it in your code, and use the component.
@@ -101,17 +101,17 @@ To truly make the code component a different entity from your project, you need 
 2. You can view the component you just added to your scope: `bit show @this/isString`
 3. Use `bit status` to get a clear view of all components in your local scope.
 
-## Export your component
+## Export code component
 What is the use of creating a reusable code component, if we are not exporting it to a place where other people can use it?
 
-1. Head to [BitSrc](https://bitsrc.io) and create a new scope.
+1. Head to [bitsrc.io](https://bitsrc.io) and create a new scope.
 2. Export the component to the remote scope `bit export @this/isString <username>.<scopename>`
 3. Browse to the scope you added the component to, and see the component:
   * All docs from code are formatted and are presented on the component page.
   * Tests results summary is listed in a table below the docs.
   * Head over to the 'code' tab to view the component's code and tests.
 
-## Modify your component
+## Modify
 Now you see that the specs are a crucial part of a component's identity - let's add more tests to the component, to show people that this is the best way to validate strings!
 
 To add tests, we need to modify the component and then export it again.
@@ -132,7 +132,7 @@ it('should return false if `[]` is passed', () => {
 
 Open your browser, and view the component. You will see two more tests passed in the documentation section :)
 
-## Reuse your component in another project
+## Reuse in another project
 By now you should be a master of creating code components. So let's start to use them in another project!
 
 We'll start by creating another project, initialize a Bit scope, import a component, and use it in our code.
