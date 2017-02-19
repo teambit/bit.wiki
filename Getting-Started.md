@@ -10,7 +10,7 @@ Here are 3 main things you should know before you start:
 
 * **Components** are the core entities managed by Bit. They contain a minimum of one file (implementation) and a maximum of three file (+ tests and definition). They are created or modified in your project's inline folder.
 * **Scopes** are where your components are kept. They also build and run tests for your components. Scopes also take care of version management and dependency resolution. Local scopes are created per-project. REemote scopes allow you to collaborate with others and use components across repositories and projects.
-* **Remote scopes** can be set by you on your local machine. You can also use the [bitsrc](https://www.bitsrc.io) hub and set up free secure remote scopes and consume components contributed by others. 
+* **Remote scopes** can be set by you on your local machine. You can also use the [bitsrc.io](https://www.bitsrc.io) hub and set up free secure remote scopes and consume components contributed by others. 
 
 ## Installation
 
@@ -30,7 +30,7 @@ Using Bit to create a local scope for your project.
 
 2. Create a Bit component:
     
-    `bit create <component name>`
+    `bit create <component ID>`
     
     This creates an implementation file in the [inline_components](artifacts.md) folder.
 
@@ -49,16 +49,16 @@ Using Bit to create a local scope for your project.
     ```js
     require('bit-js')
 
-    bit(<component-name>)
+    bit(<component-ID>)
     ```
     
-    This module is used to resolve the name of the component, and call it from your code.
+    This module is used to resolve the ID of the component, and call it from your code.
 
     Read more about Bit drivers [here](Bit-Drivers).
 
 7. Commit the component to move it from `inline_components` to your [local scope](artifacts.md)
     
-    `bit commit <component name>`
+    `bit commit <component ID>`
     
     By doing so you commit the changes from your development environment to Bit's staging area.
     
@@ -72,13 +72,13 @@ Using Bit to create a local scope for your project.
     
     `bit remote add <remote name>`
     
-    Remote scopes can be self hosted, or created in [BitSrc](https://bitsrc.io).
+    Remote scopes can be self hosted, or created in [bitsrc.io](https://bitsrc.io).
 
 10. Now you can export the component to the remote scope.
     
-    `bit export <component name> <remote scope>`
+    `bit export <component ID> <remote scope>`
     
-    This publish your isolated component to the remote server, making it usable by other team members across repositories.
+    This publish your isolated component to the remote scope, making it usable by other team members across repositories.
 
 ### Editing and Updating Components
 
@@ -89,18 +89,18 @@ Bit components are a part of your code and workflow, so you can edit your Bit co
 
 1. Move the component to the inline_bits folder:
         
-    `bit modify <component name>`
+    `bit modify <component ID>`
     
     This command moves the component from the isolated list of components to become an integral part of your project.
     Edit the component as much as you like.
 
 2. Commit the changes you have made to the component to your staging area.
     
-    `bit commit <component name>`
+    `bit commit <component ID>`
 
 3. Now the component is ready to be updated to the remote scope. To do so, run this command:
     
-    `bit export <component name> <remote scope>`
+    `bit export <component ID> <remote scope>`
     
     Your changes will be published to the remote scope as a new version for the same component.
 
@@ -108,9 +108,9 @@ Bit components are a part of your code and workflow, so you can edit your Bit co
 
 The most convenient way to set a remote scope would be to create a free scope on [bitsrc.io](bitsrc.io) where you can also contribute and find communtiy components.
 
-Alternatively, you can host a scope on any POSIX machine (you can host multiple servers on the same machine/VM). All communication is done over SSH. You should already have everything set up for such access to your machine (public keys, firewall rules, etc...), and only focus on the specific requirements to host Bit.
+Alternatively, you can host a scope on any POSIX machine (you can host multiple scopes on the same machine/VM). All communication is done over SSH. You should already have everything set up for such access to your machine (public keys, firewall rules, etc...), and only focus on the specific requirements to host Bit.
 
-Follow these steps to host your own server:
+Follow these steps to host your own scope:
 
 1. Install Bit on the machine. (see install instructions)
 
