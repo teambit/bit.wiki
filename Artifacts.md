@@ -33,7 +33,7 @@ The best way to learn more is to [create and export your first component](Gettin
 
 Bit favors reliability and predictability. To support these principles, component versions are incremental. 
 
-Whenever a component is being updated, Bit increments the version. Each version is handled as an independent component. When updating a component, you actually create a new one with the same name and a new version number.
+Whenever a component is being updated, Bit increments the version. Each version is handled as an independent component. When updating a component, you actually create a new one with the same ID and a new version number.
 
 This simplified versioning makes maintenance easier and helps prevent breaking changes. 
 You can find further elaboration in Bit’s design philosophy section. 
@@ -57,7 +57,7 @@ You can find further elaboration in Bit’s [environments](Artifacts#environment
 Scopes are one of the most important and valuable aspects of Bit.
 The most basic role of scopes is to group and organize components together.
 
-Each component belongs in a scope (or multiple scopes). therefore, the scope's name appears in the component's name path (which consists of owner/scope/box/component).
+Each component belongs in a scope (or multiple scopes). therefore, the scope's name appears in the component's ID path (which consists of owner/scope/box/component).
 
 However, scopes do much more than that.
 Scopes are where components are stored, tested, built and integrate with each other.
@@ -86,7 +86,7 @@ There are three ways to set up a remote scope:
 3. Write and config your own automatic resolver.
 
 Using Bit's automated resolver saves you the trouble of setting up a remote scope on your machine.
-It is configured to connect to a remote scope created for free on the bitsrc servers where (almost) everything is being taken care of for you. You can learn more about easily [setting remote scopes with SSH communication](Getting-Started#setting-a-bit-scope).
+It is configured to connect to a remote scope created for free on the free [bitsrc,io](https://bitsrc.io) platform where (almost) everything is being taken care of for you. You can learn more about easily [setting remote scopes with SSH communication](Getting-Started#setting-a-bit-scope).
 
 Setting up your own remote scope on a local machine is also possible and you can [learn more here](Getting-Started#setting-a-bit-scope).
 
@@ -119,7 +119,7 @@ Note - you can import components without having a scope by using the flag `--no-
 Scopes can be interconnected between themselves to form a network. 
 By implementing a network, scopes can share components as dependencies.
 
-You can read more about this topic at the [Network of Bit servers](Advanced#bits-distributed-network) section.
+You can read more about this topic at the [Network of Bit scopes](Advanced#bits-distributed-network) section.
 
 ## CI environments and scopes
 
@@ -140,7 +140,7 @@ Note - It is possible set your default build and test environments for your scop
 Bit also want you to provide context for every component you create.
 To provide components with context, Bit helps you sort them into boxes inside your scope.
 
-Boxes are on a lower hierarchy level than scopes, but higher than the components themselves. A box is a prefix to the component's name, with ‘\’ used as a delimiter between the box and the component's names. 
+Boxes are on a lower hierarchy level than scopes, but higher than the components themselves. A box is a prefix to the component's name, with ‘\’ used as a delimiter between the box and the component's IDs. 
 
 It's not mandatory to set a box, but it will help to better organize components within your scopes, and make your code more readable and easier to find and use.
 
@@ -152,7 +152,7 @@ To create a box you need to create a component with a prefix of a box name, and 
 
 Example: `bit create array\sort` # create the component 'sort' in the 'array' box.
 
-To use components within boxes, you can append the box name to the component's name when calling it. 
+To use components within boxes, you can append the box name to the component's ID when calling it. 
 
 Example: bit.('array\sort');
 
@@ -222,4 +222,4 @@ Bit does not contain  build or test libraries. So you need to extend it to suppo
 
 **TODO list the APIs users need to implement**
 
-You can search [BitSrc](https://bitsrc.io) for existing environments.
+You can search [bitsrc.io](https://bitsrc.io) for existing environments.
