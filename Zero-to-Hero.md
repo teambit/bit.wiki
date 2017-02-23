@@ -39,9 +39,9 @@ You can read more about this feature in the [environments](Artifacts#environment
 ## Create a reusable code component
 For this example, let's create a Javascript code component that performs a very simple task: verifying if an object is a string.
 
-1. Create a new component - `bit create -s isString`
+1. Create a new component - `bit create -s is-string`
 2. This creates the directory structure for our new component in the [inline_directory]() folder. You can run `tree inline_components` to see it's structure.
-3. Open the impl.js file that was created for the component: `open inline_components/global/isString/impl.js`
+3. Open the impl.js file that was created for the component: `open inline_components/global/is-string/impl.js`
 4. Paste this implementation to the file:
 ```js
 /**
@@ -50,37 +50,37 @@ For this example, let's create a Javascript code component that performs a very 
  * @returns {boolean}
  * @example
  * ```js
- *  isString('') // => true
- *  isString(1) // => false
+ *  is-string('') // => true
+ *  is-string(1) // => false
  * ```
  */
-module.exports = function isString(val: string): boolean {
+module.exports = function is-string(val: string): boolean {
   return typeof val === 'string';
 };
 ```
-5. Open the specs.js: `open inline_components/global/isString/specs.js`
+5. Open the specs.js: `open inline_components/global/is-string/specs.js`
 6. Paste this implementation:
 ```js
 import { expect } from 'chai';
 
-const isString = require(__impl__);
+const is-string = require(__impl__);
 
-describe('#isString()', () => {
+describe('#is-string()', () => {
   it('should return true if `foo` is passed', () => {
-    expect(isString('foo')).to.equal(true);
+    expect(is-string('foo')).to.equal(true);
   });
 });
 ```
 
 Alright! now our component is implemented. The next thing we want to do is to build it and run its tests. Yeah, Bit does that too.
 
-1. Run `bit build -i isString` - to build the component.
-2. `bit test -i isString` will test, and output the results of the tests.
+1. Run `bit build -i is-string` - to build the component.
+2. `bit test -i is-string` will test, and output the results of the tests.
 
 Yay! Our component is working!
 
 ## Using a code component in your project
-Now that you have `isString` working, the next thing to do is use it in your code.
+Now that you have `is-string` working, the next thing to do is use it in your code.
 
 To do so we will need to install Bit's JS driver, require it in your code, and use the component.
 
@@ -89,23 +89,23 @@ To do so we will need to install Bit's JS driver, require it in your code, and u
 3. Open the file, and add these lines:
 ```js
 const bit = require('bit-js');
-isString = bit('isString');
-console.log(isString('hi there'));
+is-string = bit('is-string');
+console.log(is-string('hi there'));
 ```
 4. Now simply run the application `node index.js`
 
 ## Commit your code
 To truly make the code component a different entity from your project, you need to commit the changes from your inline_components (well, from your project) to your local scope.
 
-1. `bit commit isString`
-2. You can view the component you just added to your scope: `bit show @this/isString`
+1. `bit commit is-string`
+2. You can view the component you just added to your scope: `bit show @this/is-string`
 3. Use `bit status` to get a clear view of all components in your local scope.
 
 ## Export code component
 What is the use of creating a reusable code component, if we are not exporting it to a place where other people can use it?
 
 1. Head to [bitsrc.io](https://bitsrc.io) and create a new scope.
-2. Export the component to the remote scope `bit export @this/isString <username>.<scopename>`
+2. Export the component to the remote scope `bit export @this/is-string <username>.<scopename>`
 3. Browse to the scope you added the component to, and see the component:
   * All docs from code are formatted and are presented on the component page.
   * Tests results summary is listed in a table below the docs.
@@ -117,18 +117,18 @@ Now you see that the specs are a crucial part of a component's identity - let's 
 To add tests, we need to modify the component and then export it again.
 
 1. To set a component for modification, we need to ask Bit to move it to the `inline_components` directory.
-  `bit modify <username>.<scopename>/isString`
+  `bit modify <username>.<scopename>/is-string`
 2. Now open the specs file, and add these additional tests
 ```js
 it('should return false if `1` is passed', () => {
-  expect(isString(1)).to.equal(false);
+  expect(is-string(1)).to.equal(false);
 
 it('should return false if `[]` is passed', () => {
-  expect(isString([1]])).to.equal(false);
+  expect(is-string([1]])).to.equal(false);
 ```
-3. Rerun all tests, to validate that they pass - `bit test -i isString`
-4. Now we need to commit our changes - `bit commit isString 'more tests'`
-5. Finally, re-export the component - `bit export @this/isString <username>.<scopename>`
+3. Rerun all tests, to validate that they pass - `bit test -i is-string`
+4. Now we need to commit our changes - `bit commit is-string 'more tests'`
+5. Finally, re-export the component - `bit export @this/is-string <username>.<scopename>`
 
 Open your browser, and view the component. You will see two more tests passed in the documentation section :)
 
@@ -140,13 +140,13 @@ We'll start by creating another project, initialize a Bit scope, import a compon
 1. Create a new project folder.
 2. Initialize a new scope - `bit init`
 3. Install the Bit-js driver - `npm install bit-js -s`
-4. Import and save the `isString` component you just created - `bit import -s <username>.<scopename>/isString`
+4. Import and save the `is-string` component you just created - `bit import -s <username>.<scopename>/is-string`
 5. Create a new application - `touch index.js`
 6. Add the following code to the application
 ```js
 const bit = require('bit-js');
-isString = bit('isString');
-console.log(isString('hi there'));
+is-string = bit('is-string');
+console.log(is-string('hi there'));
 ```
 7. Run the application - `node index.js`
 
