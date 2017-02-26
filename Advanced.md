@@ -29,7 +29,7 @@ This will make sure that the consumer of your package will not need to install B
 
 1. make sure that `bit-node` is a part of your package dependencies in your package.json file.
 
-2. To import all Bit components when building your project, add one of the following commands to your project's `package.json` file:
+2. To import all Bit components when building your project, add one of the following commands to your project's `package.json` file: ([for additional info](https://docs.npmjs.com/misc/scripts))
 
 ```json
 { "postinstall":"bit import" }
