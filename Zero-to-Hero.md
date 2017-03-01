@@ -90,15 +90,15 @@ To do so we will need to install Bit's JS driver, require it in your code, and u
 3. Open the file, and add these lines:
 ```js
 const bit = require('bit-js');
-is-string = bit('is-string');
-console.log(is-string('hi there'));
+const isString = bit('is-string');
+console.log(isString('hi there'));
 ```
 4. Now simply run the application `node index.js`
 
 ## Commit your code
 To truly make the code component a different entity from your project, you need to commit the changes from your inline_components (well, from your project) to your local scope.
 
-1. `bit commit is-string`
+1. `bit commit is-string 'initial commit'`
 2. You can view the component you just added to your scope: `bit show @this/is-string`
 3. Use `bit status` to get a clear view of all components in your local scope.
 
@@ -122,10 +122,10 @@ To add tests, we need to modify the component and then export it again.
 2. Now open the specs file, and add these additional tests
 ```js
 it('should return false if `1` is passed', () => {
-  expect(is-string(1)).to.equal(false);
+  expect(isString(1)).to.equal(false);
 
 it('should return false if `[]` is passed', () => {
-  expect(is-string([1]])).to.equal(false);
+  expect(isString([1]])).to.equal(false);
 ```
 3. Rerun all tests, to validate that they pass - `bit test -i is-string`
 4. Now we need to commit our changes - `bit commit is-string 'more tests'`
@@ -146,8 +146,8 @@ We'll start by creating another project, initialize a Bit scope, import a compon
 6. Add the following code to the application
 ```js
 const bit = require('bit-js');
-is-string = bit('is-string');
-console.log(is-string('hi there'));
+const isString = bit('is-string');
+console.log(isString('hi there'));
 ```
 7. Run the application - `node index.js`
 
