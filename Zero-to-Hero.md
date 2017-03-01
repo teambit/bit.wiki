@@ -17,9 +17,10 @@ All projects that use Bit, must have a local scope. This scope will manage all t
 To create a local scope:
 
 1. Open a terminal application.
-2. Create a directory for your project, and init a new scope for it (you can do the same for your other projects later on, we are now working on our new zero-to-herp project)
+2. Create a directory for your project, and init a new scope for it (you can do the same for your other projects later on, we are now working on our new zero-to-hero project)
 ```sh
 mkdir zero-to-hero
+cd zero-to-hero
 bit init
 ```
 3. Run `bit status` to see the state of the scope.
@@ -34,10 +35,10 @@ You can read more about this feature in the [environments](Artifacts#environment
 1. Import the [Flow environment](https://bitsrc.io/bit/envs/compilers/flow) to your local scope, and set it as default to all newly created components:
   `bit import -cs bit.envs/compilers/flow`
 2. Import the [Mocha-Chai environment](https://bitsrc.io/bit/envs/testers/mocha-chai) to your local scope, and set it as default to all newly created components:
-  `bit import -cs bit.envs/testers/flow`
+  `bit import -cs bit.envs/testers/mocha-chai`
 
 ## Create a reusable code component
-For this example, let's create a Javascript code component that performs a very simple task: verifying if an object is a string.
+For this example, let's create a Javascript code component that performs a very simple task: verifying if a variable is a string.
 
 1. Create a new component - `bit create -s is-string`
 2. This creates the directory structure for our new component in the [inline_directory]() folder. You can run `tree inline_components` to see it's structure.
@@ -50,24 +51,24 @@ For this example, let's create a Javascript code component that performs a very 
  * @returns {boolean}
  * @example
  * ```js
- *  is-string('') // => true
- *  is-string(1) // => false
+ *  isString('') // => true
+ *  isString(1) // => false
  * ```
  */
-module.exports = function is-string(val: string): boolean {
+module.exports = function isString(val: string): boolean {
   return typeof val === 'string';
 };
 ```
-5. Open the specs.js: `open inline_components/global/is-string/specs.js`
+5. Open the specs.js: `open inline_components/global/is-string/spec.js`
 6. Paste this implementation:
 ```js
 import { expect } from 'chai';
 
-const is-string = require(__impl__);
+const isString = require(__impl__);
 
-describe('#is-string()', () => {
+describe('#isString()', () => {
   it('should return true if `foo` is passed', () => {
-    expect(is-string('foo')).to.equal(true);
+    expect(isString('foo')).to.equal(true);
   });
 });
 ```
