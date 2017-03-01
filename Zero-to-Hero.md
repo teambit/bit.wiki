@@ -99,8 +99,10 @@ console.log(isString('hi there'));
 To truly make the code component a different entity from your project, you need to commit the changes from your inline_components (well, from your project) to your local scope.
 
 1. `bit commit is-string 'initial commit'`
-2. You can view the component you just added to your scope: `bit show @this/is-string` (@this === local-scope)
+2. You can view the component you just added to your scope: `bit show @this/is-string`
 3. Use `bit status` to get a clear view of all components in your local scope.
+
+* `@this`, is the local scope annotation. That means when you want to refer to your local scope, you can use `@this` instead the real scope name (located in the scope.json file under the .bit directory)
 
 ## Export code component
 What is the use of creating a reusable code component, if we are not exporting it to a place where other people can use it?
@@ -127,7 +129,7 @@ it('should return false if `1` is passed', () => {
 it('should return false if `[]` is passed', () => {
   expect(isString([1]])).to.equal(false);
 ```
-3. Rerun all tests, to validate that they pass - `bit test -i is-string` (-i is an alias to --inline)
+3. Rerun all tests, to validate that they pass - `bit test -i is-string`
 4. Now we need to commit our changes - `bit commit is-string 'add some more tests'`
 5. Finally, re-export the component - `bit export @this/is-string <username>.<scopename>`
 
