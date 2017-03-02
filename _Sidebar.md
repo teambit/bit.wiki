@@ -2,7 +2,6 @@
 * [Introduction](home)
 * [Installation](Installation)
 * [Getting started](Getting-Started)
-* [Basic workflow](Getting-Started#typical-bit-workflows)
   * [Update components](Getting-Started#editing-and-updating-components)
   * [Create scopes](Getting-Started#setting-a-bit-scope)
 * [Glossary](Glossary)
