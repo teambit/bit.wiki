@@ -44,10 +44,10 @@ There are two installation methods for Windows.
 
 If you have NPM installed, you can use it to install Bit:
 
-`npm install --global bit-cli`
+`npm install --global bit-bin`
 
 ##### Yarn
 
 If you have Yarn installed, you can use it to install Bit:
 
-`Yarn global add bit-cli`
+`yarn global add bit-bin`
