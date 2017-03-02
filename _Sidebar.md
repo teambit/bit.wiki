@@ -1,5 +1,5 @@
 
-* [Introduction](Introduction)
+* [Introduction](Home)
 * [Installation](Installation)
 * [Getting started](Getting-Started)
 * [Basic workflow](Getting-Started#typical-bit-workflows)
