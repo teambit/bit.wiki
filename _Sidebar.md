@@ -33,5 +33,4 @@
   * [Versioning](advanced#versioning)
   * [Discoverability](advanced#discovering-code-components)
   * [Distributed Network](advanced#bits-distributed-network)
-* [CLI Commands](CLI-Reference)
-* [API reference](CLI-Reference)
+* [CLI Reference](CLI-Reference)
