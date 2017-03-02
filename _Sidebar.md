@@ -14,7 +14,7 @@
     * [Local Scope](Glossary#local-scope)
     * [Remote Scope](Glossary#remote-scope)
   * [Scope network](Glossary#scope-network)
-  * [Box (namespace)](Glossary#box-(namespace))
+  * [Box (namespace)](Glossary#user-content-box-namespace)
   * [inline_components](Glossary#inline_components)
   * [components directory](Glossary#components-directory)
   * [bit.json](Glossary#bit.json)
