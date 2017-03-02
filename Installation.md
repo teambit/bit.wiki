@@ -1,8 +1,15 @@
-#### macOS
+## NPM 
+
+If you have NPM installed, you can use it to install Bit: (recommended)
+
+`npm install bit-bin --global `
+
+
+## macOS
 
 Homebrew - Bit can be installed via Homebrew package manager:
 
-`brew install bit`
+`brew install bit` (currently unavailable)
 
 #### Debian/Ubuntu Linux
 
@@ -17,7 +24,7 @@ Then simply install using
 
 `sudo apt-get update && sudo apt-get install bit`
 
-#### CentOS / Fedora / RHEL
+## CentOS / Fedora / RHEL
 
 On CentOS, Fedora and RHEL, you can install Bit via our RPM package repository.
 
@@ -27,7 +34,10 @@ Then simply install using
 
 `sudo yum install bit`
 
-#### Windows
+## Windows
+
+(currently unavailable)
+
 There are two installation methods for Windows.
 
 1. **Download installer** - You can download a msi file and run it.
@@ -38,15 +48,7 @@ There are two installation methods for Windows.
 
     `choco install bit`
 
-#### Other
-
-##### NPM 
-
-If you have NPM installed, you can use it to install Bit:
-
-`npm install --global bit-bin`
-
-##### Yarn
+## Yarn
 
 If you have Yarn installed, you can use it to install Bit:
 
