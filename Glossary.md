@@ -1,6 +1,4 @@
 
-# Glossary
-
 In this section we’ll define all the various entities in Bit’s eco-system and explain the relationships between them.
 
 ## Component
