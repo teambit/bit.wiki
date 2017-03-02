@@ -17,7 +17,7 @@
   * [inline_components](Glossary#inline_components)
   * [components directory](Glossary#components-directory)
   * [bit.json](Glossary#bit.json)
-    * [Project bit.json](Glossary#user-content-projects-bitjson)
+    * [Project bit.json](Glossary#user-content-project-bitjson)
     * [Component bit.json](Glossary#user-content-component-bitjson)
   * [Environment](Glossary#environment)
   * [Build environment](Glossary#build-environment)
