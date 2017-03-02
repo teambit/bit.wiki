@@ -105,7 +105,7 @@ const bit = require('bit-js');
 const isString = bit('is-string');
 console.log(isString('hi there'));
 ```
-4. Now simply run the application `node index.js`
+4. Now simply run the application `node index.js` // true
 
 ## Commit your code
 Our goal is to use a component in future work. Before exporting it to a remote scope, it needs to committed from your inline_components to your local scope.
