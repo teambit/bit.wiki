@@ -1,4 +1,9 @@
-This tutorial will take you from zero knowledge in Bit to:
+This tutorial will take you through a full flow of working with Bit.
+
+Bit allows you to extract components from your code and make them reusable, so it also needs a place to store and manage them. To do that, Bit uses a special distributed mechanism called **Scopes**. Scopes take care of storing, versioning, dependency management, build and test execution and more. Every project is fitted with a local scope which is created on your computer. You can also export your components to remote scopes. Remote scopes allow you to use your components across repositories and collaborate with others. Remote scopes can be set up on your [local machine](https://github.com/teambit/bit/wiki/Getting-Started#setting-a-bit-scope). You can learn more at the [getting started](https://github.com/teambit/bit/wiki/Getting-Started#setting-a-bit-scope) section. 
+
+In this tutorial we'll be using the free [bitsrc.io](www.bitsrc.io) service, which is quicker to set up. This tutorial will take you through:
+
 * Creating a reusable code component, written in [Flow](https://flowtype.org).
 * Test component using [Mocha](https://mochajs.org) and [Chai](https://chaijs.com).
 * Use the component in your code. 
@@ -6,13 +11,15 @@ This tutorial will take you from zero knowledge in Bit to:
 * Reuse your component in another project.
 
 ### Prerequisites
-1. [Install bit on your computer](install).
-2. Sign up to [bitsrc.io](https://bitsrc.io).
-3. [Create an upload SSH public key](manage-ssh-keys) to your BitSrc account.
-4. Bonus - do the [hello world](hello-world) tutorial.
+Bit needs to be able to extract components from your project and bring them all the way to being used across repositories or by other team members. To be able to do that it will need a few things:
+
+1. [Install bit on your computer](install). 
+2. Sign up to [bitsrc.io](https://bitsrc.io) - this is not necessary if you choose to [set up](https://github.com/teambit/bit/wiki/Getting-Started#setting-a-bit-scope) a remote scope on your machine. However, it is quicker.
+3. [Create an upload SSH public key](manage-ssh-keys) to your BitSrc account. This is important for secure work with the bitsrc.io servers.
+
 
 ## Initialize a new Bit scope
-All projects that use Bit, must have a local scope. This scope will manage all the components your project requires and uses.
+All projects that use Bit can be fitted with a local scope. This scope will keep and manage the components you use in your project. 
 
 To create a local scope:
 
@@ -23,22 +30,24 @@ mkdir zero-to-hero
 cd zero-to-hero
 bit init
 ```
-3. Run `bit status` to see the state of the scope.
+3. Optional: run `bit status` to see the state of the scope.
 
-We now have a local scope ready to host reusable code components for our project!
+We now have a local scope ready to host and manage reusable code components for our project.
 
 ## Setting up your project default environments
-In our project, we will work with Flow and test with Mocha. This means that we want all our components to have these settings as default so that your scope will know how to run each component.
-
-You can read more about this feature in the [environments](Artifacts#environments) section.
+A local scope takes care of your components build and test execution. In our project, we will work with Flow and test with Mocha. So, we want all our components to have these settings as default so that your scope will know how to run each component.
 
 1. Import the [Flow environment](https://bitsrc.io/bit/envs/compilers/flow) to your local scope, and set it as default to all newly created components:
   `bit import bit.envs/compilers/flow --compiler --save`
 2. Import the [Mocha environment](https://bitsrc.io/bit/envs/testers/mocha) to your local scope, and set it as default to all newly created components:
   ` bit import bit.envs/testers/mocha --tester --save`
 
+You can read more about this feature in the [environments](Artifacts#environments) section.
+
 ## Create a reusable code component
-For this example, let's create a Javascript code component that performs a very simple task: verifying if a variable is a string.
+For this example, let's create a Javascript code component that performs a very simple task: verifying if a variable is a string. This is a simple example, but you can do the same with every component designed to be reusable.
+
+Create your first component:
 
 1. Create a new component - `bit create --specs is-string`
 2. This creates the directory structure for our new component in the [inline_directory]() folder.
@@ -73,17 +82,20 @@ describe('#isString()', () => {
 });
 ```
 
-Alright! now our component is implemented. The next thing we want to do is to build it and run its tests.
+## Optional: build and test your component
+Our component is now implemented. 
+To make sure it's working, we can build it and run its tests.
 
 1. Run `bit build is-string --inline` - to build the component.
 2. `bit test is-string --inline` will test, and output the results.
 
-Yay! Our component is working!
+If we've done everything right, we should see our component is working.
+We can now use it in our repository or export it to a remote scope to be used in other repositories or by other team members.
 
-## Using a code component in your project
+## Using the component in your project
 Now that you have `is-string` working, the next thing to do is use it in your code.
 
-To do so we will need to install Bit's JS driver, require it in your code, and use the component.
+Although Bit is designed to be language agnostic, in its current version it requires language-specific drivers to work with different languages. For this tutorial you can install the Bit JS driver, require it in your code, and use the component.
 
 1. Install bit-js - `npm install bit-js --save`
 2. Create a file - `touch index.js`
@@ -96,7 +108,7 @@ console.log(isString('hi there'));
 4. Now simply run the application `node index.js`
 
 ## Commit your code
-To truly make the code component a different entity from your project, you need to commit the changes from your inline_components (well, from your project) to your local scope.
+Our goal is to use a component in future work. Before exporting it to a remote scope, it needs to committed from your inline_components to your local scope.
 
 1. `bit commit is-string 'initial commit'`
 2. You can view the component you just added to your scope: `bit show @this/is-string`
@@ -104,24 +116,27 @@ To truly make the code component a different entity from your project, you need 
 
 * `@this`, is the local scope annotation. That means when you want to refer to your local scope, you can use `@this` instead the real scope name (located in the scope.json file under the .bit directory)
 
-## Export code component
-What is the use of creating a reusable code component, if we are not exporting it to a place where other people can use it?
+## Export your component to a remote scope
+Remote scopes are one of the most valuable features of using Bit.
+Remote scopes allow you to use the components they contain in any repository or project. They also allow you to collaborate with others while using and managing your components together.
+You can see an example of an open source utility scope in the [bitsrc.io here](https://bitsrc.io/bit/utils).
+As mentioned earlier, you can set up a remote scope on your local machine- but for this toturial we will use the free bitsrc scope hosting service:
 
-1. Head to [bitsrc.io](https://bitsrc.io) and create a new scope.
-2. Export the component to the remote scope `bit export @this/is-string <username>.<scopename>`
+1. Head to [bitsrc.io](https://bitsrc.io) and sign up to create a new scope. We made it very simple.
+2. Export the component to the remote scope using `bit export @this/is-string <username>.<scopename>`
 3. Browse to the scope you added the component to, and see the component:
   * All docs from code are formatted and are presented on the component page.
   * Tests results summary is listed in a table below the docs.
   * Head over to the 'code' tab to view the component's code and tests.
 
 ## Modify
-Now you see that the specs are a crucial part of a component's identity - let's add more tests to the component, to show people that this is the best way to validate strings!
+Code components are something we sometimes need to change or update. Bit does this by using a single command to import a remote component straight into your inline_components directory. let's add more tests to the component to make it more reliable.
 
-To add tests, we need to modify the component and then export it again.
+To update the component or its test, we can modify the component and then export it again.
 
-1. To set a component for modification, we need to ask Bit to move it to the `inline_components` directory.
+1. Move the component back to the `inline_components` directory:
   `bit modify <username>.<scopename>/is-string`
-2. Now open the specs file, and add these additional tests
+2. Optional: open the specs file and add these additional tests
 ```js
 it('should return false if `1` is passed', () => {
   expect(isString(1)).to.equal(false);
@@ -129,18 +144,20 @@ it('should return false if `1` is passed', () => {
 it('should return false if `[]` is passed', () => {
   expect(isString([1]])).to.equal(false);
 ```
-3. Rerun all tests, to validate that they pass - `bit test -i is-string`
-4. Now we need to commit our changes - `bit commit is-string 'add some more tests'`
-5. Finally, re-export the component - `bit export @this/is-string <username>.<scopename>`
+You can run all tests again, to validate that they pass - `bit test -i is-string`.
+4. Commit our changes our local scope - `bit commit is-string 'add some more tests'`
+5. Re-export the component - `bit export @this/is-string <username>.<scopename>`
 
-*Notice that the version has been updated automatically, you can learn more about bit versioning in [versioning](Advanced#versioning).
+*Notice that the version has been incrementaly updated automatically. It was made this way because it's simpler, and for better reliability and predictability. You can learn more about versioning in [versioning](Advanced#versioning).
 
-Open your browser, and view the component. You will see two more tests passed in the documentation section :)
+Optional: open your browser, and view the component on bitsrc.io - 
+you will see two more tests passed in the documentation section of your component.
 
-## Reuse in another project
-By now you should be a master of creating code components. So let's start to use them in another project!
+## Use your component in other repositories
 
-We'll start by creating another project, initialize a Bit scope, import a component, and use it in our code.
+Remote scopes allow you to use the components they keep in any repository you choose.
+To test it- you can set up a new project or use the component in an existing one.
+Let's quickly set a new demo repository and use our components both our repositories:
 
 1. Create a new project folder.
 2. Initialize a new scope - `bit init`
@@ -155,4 +172,5 @@ console.log(isString('hi there'));
 ```
 7. Run the application - `node index.js`
 
-Hoorah! you are now a Bit-Hero!!!
+We are finished!
+You now know how to work with Bit and make your components reusbale across projects.
