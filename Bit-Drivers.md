@@ -12,9 +12,9 @@ In this docs we will describe all currently available drivers.
 
 Bit's first fully supported programming language is JavaScript.
 
-You can find the Bit-js driver codebase [here](https://github.com/teambit/bit-js).
+You can find the bit-js driver codebase [here](https://github.com/teambit/bit-js).
 
-### Installing Bit-js.
+### Installing bit-js.
 
 Bit Node driver is distributed as any other JavaScript package - using [NPM](https://www.npmjs.com/package/bit-node).
 
