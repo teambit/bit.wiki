@@ -2,8 +2,8 @@ The best way to start is to experience the most basic workflow of Bit.
 
 This workflow includes 3 main steps:
 
-1. Create your first component and export it to your local scope
-2. Connect to / set a remote scope and export your component
+1. Create your first component and commit it to your local scope.
+2. Connect to a remote scope and export your component.
 3. Modify and update your component with simple commands
 
 Here are 3 main things you should know before you start:
