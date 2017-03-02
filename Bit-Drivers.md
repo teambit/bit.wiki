@@ -6,7 +6,7 @@ The driver resolves the ID of the components you want to use in your code, and u
 
 **Important** To import and manage components use Bit-CLI. This doc only explains how to use components in your code.
 
-In this doc we will describe all currently available drivers.
+In this docs we will describe all currently available drivers.
 
 ## JavaScript
 
@@ -16,7 +16,7 @@ You can find the Bit-node driver codebase [here](https://github.com/teambit/bit-
 
 ### Installing Bit-js.
 
-Bit Node driver is distributed like any other JavaScript package - using [NPM](https://www.npmjs.com/package/bit-node).
+Bit Node driver is distributed as any other JavaScript package - using [NPM](https://www.npmjs.com/package/bit-node).
 
 To install bit-js package, run:
 
@@ -37,7 +37,7 @@ const bit = require('bit-js');
 Now it's a matter of calling the right components, like so:
 
 ```js
-isString = bit.('isString');
+isString = bit('is-string');
 console.log(isString('Hello World');
 ```
 
