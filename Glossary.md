@@ -1,5 +1,5 @@
 
-In this section we’ll define all the various entities in Bit’s eco-system and explain the relationships between them.
+The glossary defines the various Bit entities and explains the relationship between them.
 
 ## Component
 
