@@ -6,5 +6,3 @@ It allows you to create reusable code components without the overhead of initial
 Eventually, Bit allows you to create a dynamic set of usable components that can be used anywhere.
 
 To learn the basics of Bit, head over to the [Getting started](Getting-Started) guide. Additional commands can be found [here](CLI-Reference).
-
-Give Bit a try.
