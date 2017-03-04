@@ -1,5 +1,5 @@
 Bit is a distributed code component manager written in javascript yet designed to be language agnostic.
-It is designed for easy use, maintenance and discovery of code components.
+It is an open source tool for easy use, maintenance and discovery of code components.
 
 It allows you to extract code components from your code and make them reusable without the overhead of initial configurations. Bit components can be stored, organized and managed in [Scopes](Glossary#scopes). Scopes take care of your component's entire lifecycle including versioning, dependency management, CI and more. You can create a scope anywhere and or connect scopes together to create a distributed network. A semantic search engine helps to find components in your different scopes. Simple commands can be used to do anything, from exporting components to modifying or importing them.
 
