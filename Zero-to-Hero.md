@@ -145,10 +145,10 @@ To update the component or its test, we can modify the component and then export
     expect(isString([1]])).to.equal(false);
   ```
 3. You can run all tests again, to validate that they pass - `bit test -i is-string`.
-4. Commit our changes our local scope - `bit commit is-string 'add some more tests'`
+4. Commit our changes to the local scope - `bit commit is-string 'add some more tests'`
 5. Re-export the component - `bit export @this/is-string <username>.<scopename>`
 
-*Notice that the version has been incrementaly updated automatically. It was made this way because it's simpler, and for better reliability and predictability. You can learn more about versioning in [versioning](Advanced#versioning).
+*Notice that the version has been incrementally updated automatically. It was made this way because it's simpler, and for better reliability and predictability. You can learn more about versioning in [versioning](Advanced#versioning).
 
 Optional: open your browser, and view the component on bitsrc.io - 
 you will see two more tests passed in the documentation section of your component.
